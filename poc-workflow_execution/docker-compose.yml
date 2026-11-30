@@ -1,0 +1,16 @@
+# build context is the poc root so both images can read ./shared
+services:
+  nest:
+    build:
+      context: .
+      dockerfile: nest/Dockerfile
+    ports: ["3000:3000"]
+  # for the workflow-engine spike (nest/ENGINE.md): docker compose up -d postgres redis
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: area, POSTGRES_PASSWORD: area, POSTGRES_DB: area }
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]

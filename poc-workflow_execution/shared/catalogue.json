@@ -1,0 +1,11 @@
+{"version":1,"services":[
+ {"id":"gmail","oauth":true,
+  "actions":[{"id":"new_mail","description":"A mail is received","outputs":["subject","from","body"]}],
+  "reactions":[{"id":"send_mail","description":"Send a mail","params":["to","subject","body"],"outputs":["message_id"]}]},
+ {"id":"drive","oauth":true,
+  "actions":[{"id":"new_file","description":"A file is added","outputs":["file_id","name"]}],
+  "reactions":[{"id":"upload","description":"Store a file","params":["name","content"],"outputs":["file_id"]}]},
+ {"id":"slack","oauth":true,
+  "actions":[{"id":"new_message","description":"A message is posted","outputs":["text","user"]}],
+  "reactions":[{"id":"post","description":"Post a message","params":["channel","text"],"outputs":["ts"]}]}
+]}
