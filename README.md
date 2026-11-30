@@ -1,48 +1,49 @@
-# AREA
+# POC builder (React + Vite + TypeScript)
+This proof of concept is used to test our technical choices for the web client and to back them up with concrete code.
+## Structure
 
-Table of contents:
-1. **[Dependencies](#dependencies)**
-2. **[Building the project](#building-the-project)**
-    1. **[Cloning](#cloning-the-repository)**
-    2. **[Setting up the .env](#the-envs)**
-3. **[Starting the project](#starting-the-project)**
-4. **[Additional information](#additional-information)**
-
-## Dependencies
-
-- Docker
-
-## Building the project
-
-### Cloning the repository
-
-You may clone the repository either using the https:
-```sh
-git clone https://github.com/Pereira-Romeo/area.git
+```
+src/
+  main.tsx                      starts React with the router
+  App.tsx                       the routes: / (Home) and /app (Builder)
+  pages/Home.tsx                home page with a Login button that redirects to /app
+  pages/Builder.tsx             the builder: one Action and reactions to pick from lists
+  components/ResultDialog.tsx   Radix UI dialog that displays the saved workflow
 ```
 
-Or by using the ssh:
-```sh
-git clone git@github.com:Pereira-Romeo/area.git
+## What the POC demonstrates
+
+- The step-list builder fits in one small file.
+- Each reaction picks its data from a list that only offers the data declared by the Action: invalid data cannot be entered, there is no free-text field.
+- Radix UI provides an accessible dialog without any hand-written accessibility code.
+- React Router separates the home page from the application.
+
+## Accessibility
+
+The whole POC can be navigated with the keyboard:
+
+- `Tab` to move from one element to the next;
+- `Enter` to activate the buttons (Login, Add a reaction, Remove the last one, Save, Close);
+- the arrow keys to change the choice in a drop-down list;
+- `Esc` to close the dialog, in which the focus stays trapped while it is open.
+
+This behavior comes from two choices: native HTML elements (`button`, `select`, `label`), which are accessible by default, and Radix UI for the dialog.
+
+
+## Libraries used
+
+| Library | Role in the POC |
+|---|---|
+| React | builds the interface (components and state) |
+| Vite | development server and build |
+| TypeScript | type checking |
+| React Router (`react-router-dom`) | navigation between the Home page (`/`) and the builder (`/app`) |
+| Radix UI (`@radix-ui/react-dialog`) | accessible dialog that displays the saved workflow |
+
+## Run
+
+```bash
+npm install      # once, to download the dependencies
+npm run dev      # starts the POC at http://localhost:5173
+npm run build    # optional: checks the types and builds dist/
 ```
-
-In the event that neither of these work and you're from epitech, you may try the following:
-```sh
-git clone git@github.com:EpitechPGE3-2026/G-YEP-500-REN-5-1-area-4.git
-```
-
-### The .envs
-
-
-
-## Starting the project
-
-```sh
-docker compose up --build
-```
-
-## Additional information
-
-- **[License](./LICENSE.md)**
-- **[Contributing](./CONTRIBUTING.md)**
-
