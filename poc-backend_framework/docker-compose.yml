@@ -1,0 +1,4 @@
+# build context is the poc root so both images can read ./shared
+services:
+  nest:    { build: { context: ., dockerfile: nest/Dockerfile },    ports: ["3000:3000"] }
+  fastapi: { build: { context: ., dockerfile: fastapi/Dockerfile }, ports: ["8000:8000"] }
