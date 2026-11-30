@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* encoche et barres système (pout telephone) */
+main {
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* cibles tactiles mini 48 px pr les regles aA */
+button,
+input:not([type="checkbox"]),
+label.switch {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+input[type="url"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+label.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+label.switch input {
+  width: 24px;
+  height: 24px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul > li {
+  border-bottom: 1px solid #767676;
+  padding: 0.5rem 0 1rem;
+}
