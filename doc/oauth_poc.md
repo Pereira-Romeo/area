@@ -4,7 +4,6 @@ Table of contents:
 1. **[Choice](#choice)**
 2. **[Results](#results)**
 3. **[Design decisions](#design-decisions)**
-4. **[Limits](#limits)**
 
 
 Proof of concept that the OAuth2 part of AREA can be built on NestJS, not a comparison with another stack. \
@@ -43,14 +42,5 @@ Every result maps to a test in `src/oauth/oauth.test.ts`, run against a mock pro
 - **Server-side callback, then deep link**: the redirect URI registered at the provider is fixed, whatever server address a mobile user configures.
 - **`/start` needs a one-time token**: the system browser cannot send an `Authorization` header (the spike uses `?user=`).
 - **One connection per (user, provider)**: planned `oauth_connections` table (encrypted refresh token, `expires_at`, `status`, `last_error`), separate from OIDC identity links.
-- **Refresh lock across replicas**: in-process today. Workers are stateless processes (see `ENGINE.md`), so several can refresh the same connection: use a PostgreSQL row or advisory lock. Planned, not tested.
+- **Refresh lock across replicas**: in-process today. Workers are stateless processes (see `workflow_execution_choices.md`), so several can refresh the same connection: use a PostgreSQL row or advisory lock. Planned, not tested.
 - **`needs_reconnect` pauses the workflow** and notifies the user.
-
-
-## Limits
-
-- **Not run against a real provider.** Google config is in `oauth.module.ts` (`OAUTH_GOOGLE_*`). It needs `access_type=offline` and `prompt=consent` to return a refresh token, and apps in "Testing" status get refresh tokens that expire after about 7 days.
-- **Not tested on a device**: only the server's 302 to the deep link.
-- **OIDC login** (ID token, identity linking) is a separate flow, not covered.
-- **Tokens are in memory**: no table, no encryption at rest, no cross-replica lock yet.
-- **Routes are not in `AppModule`**, so they are not in the OpenAPI description or the contract test.

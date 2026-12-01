@@ -38,4 +38,4 @@ Same mini-spec built twice (`nest/`, `fastapi/`): `GET /catalogue`, `POST /workf
 - **Contract**: Schemathesis on both, with `positive_data_acceptance` excluded, because the JSON schema cannot express "this service exists in the catalogue".
 - **Load**: autocannon, 50 connections, 8 s, one process each, in a sandbox: re-run before quoting.
 - **Audit**: `npm audit --omit=dev` and `pip-audit`.
-- **OAuth on NestJS**: see `OAUTH.md`.
+- **OAuth on NestJS**: see `oauth_poc.md`.
