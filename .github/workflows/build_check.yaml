@@ -1,0 +1,34 @@
+name: ChocoREA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check_production_builds_and_starts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env files from examples
+        run: |
+          find . -name '.env.example' -not -path '*/node_modules/*' \
+            -print -execdir cp .env.example .env \;
+
+      - name: Validate compose file
+        run: docker compose config --quiet
+
+      - name: Build production image
+        run: docker compose build
+
+      - name: Start and wait for healthy
+        run: docker compose up -d --wait --wait-timeout 90
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

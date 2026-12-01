@@ -37,8 +37,14 @@ git clone git@github.com:EpitechPGE3-2026/G-YEP-500-REN-5-1-area-4.git
 
 ## Starting the project
 
+for production:
 ```sh
 docker compose up --build
+```
+
+for development (has hot reload)
+```sh
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 ```
 
 ## Additional information
