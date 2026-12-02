@@ -6,7 +6,7 @@ These are only the final choices made with a short resume of the conclusion
 
 ### Language
 
-**NestJS**: fits the TypeScript / ESM stack, keeps the API, engine and hooks in one language.
+**TypeScript**: the team is very familiar with it.
 
 ### Framework
 
