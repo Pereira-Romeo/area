@@ -1,0 +1,12 @@
+services:
+  back:
+    image: area-back:dev
+    build:
+      context: ./back
+      target: dev
+    restart: "no"
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./back:/app
+      - /app/node_modules

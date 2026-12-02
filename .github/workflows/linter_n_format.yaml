@@ -1,0 +1,35 @@
+name: ChocoREA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check_lint_and_format_on_backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: back
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ./back/.node-version
+          cache: npm
+          cache-dependency-path: back/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+
+      - name: Lint
+        if: ${{ !cancelled() && github.base_ref != 'main' && github.ref != 'refs/heads/main' }}
+        run: npm run lint:ci
+
+      - name: Lint (warnings fail)
+        if: ${{ !cancelled() && (github.base_ref == 'main' || github.ref == 'refs/heads/main') }}
+        run: npm run lint:ci -- --deny-warnings
+
+      - run: npm run build
+        if: ${{ !cancelled() }}
+      - run: npm test
+        if: ${{ !cancelled() }}

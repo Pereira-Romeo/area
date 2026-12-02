@@ -1,0 +1,22 @@
+services:
+  back:
+    image: area-back:prod
+    build:
+      context: ./back
+      target: runtime
+      args:
+        NODE_VERSION: "26"
+    init: true
+    restart: unless-stopped
+    env_file:
+      - ./back/.env
+    environment:
+      PORT: "3000"
+    ports:
+      - "8080:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
