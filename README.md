@@ -33,6 +33,13 @@ git clone git@github.com:EpitechPGE3-2026/G-YEP-500-REN-5-1-area-4.git
 
 ### The .envs
 
+if you're just testing and want a really quick setup, you may run the following command:
+```sh
+./scripts/quick_env_setup.sh
+```
+
+- **[backend](./back/README.md#the-envexample)**
+- **[database](./db/README.md#the-envexample)**
 
 
 ## Starting the project
@@ -44,8 +51,22 @@ docker compose up --build
 
 for development (has hot reload)
 ```sh
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
+
+## Once you started the project
+
+The frontend will be available at:\
+**[to be done]()**
+
+The backend will be available at:\
+**[localhost:8080](http://localhost:8080)**
+
+### And if you started with the development compose:
+
+Drizzle studio wille be available at:\
+**[local.drizzle.studio](https://local.drizzle.studio/)**
+
 
 ## Additional information
 
