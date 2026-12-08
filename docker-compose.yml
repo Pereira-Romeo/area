@@ -1,4 +1,17 @@
 services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    env_file:
+      - ./db/.env
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   back:
     image: area-back:prod
     build:
@@ -20,3 +33,10 @@ services:
       timeout: 5s
       start_period: 10s
       retries: 3
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+
