@@ -21,8 +21,8 @@ jobs:
         run: npm ci
         working-directory: back
       - uses: oke-py/npm-audit-action@v5
-        working-directory: back
         with:
+          working-directory: back
           audit_level: moderate
           github_token: ${{ secrets.GITHUB_TOKEN }}
           issue_labels: vulnerability,test
