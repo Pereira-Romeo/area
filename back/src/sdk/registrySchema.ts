@@ -97,3 +97,20 @@ export const serviceDefSchema = z
       reactionIds.add(r.id);
     });
   });
+
+export interface FormattedValidationIssue {
+  path: string;
+  message: string;
+  code: string;
+}
+
+export function formatZodIssues(error: z.ZodError, prefix?: string): FormattedValidationIssue[] {
+  return error.issues.map((issue) => {
+    const basePath = issue.path.length > 0 ? issue.path.join('.') : '<root>';
+    return {
+      path: prefix ? `${prefix}.${basePath}` : basePath,
+      message: issue.message,
+      code: issue.code,
+    }
+  });
+}
