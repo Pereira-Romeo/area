@@ -1,12 +1,32 @@
+x-back-build: &back-build
+  context: ./back
+  target: dev
+
 services:
   back:
     image: area-back:dev
-    build:
-      context: ./back
-      target: dev
+    build: *back-build
     restart: "no"
     environment:
       NODE_ENV: development
     volumes:
       - ./back:/app
       - /app/node_modules
+
+  studio: #drizzle-studio
+    image: area-back-dev
+    build: *back-build
+    init: true
+    command: ["npx", "drizzle-kit", "studio", "--host=0.0.0.0", "--port=4983"]
+    env_file:
+      - ./back/.env
+    volumes:
+      - ./back:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:4983:4983"
+    depends_on:
+      db:
+        condition: service_healthy
+      back:
+        condition: service_healthy
