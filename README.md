@@ -6,7 +6,8 @@ Table of contents:
     1. **[Cloning](#cloning-the-repository)**
     2. **[Setting up the .env](#the-envs)**
 3. **[Starting the project](#starting-the-project)**
-4. **[Additional information](#additional-information)**
+4. **[Once you started the project](#once-you-started-the-project)**
+5. **[Additional information](#additional-information)**
 
 ## Dependencies
 
