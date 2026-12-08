@@ -22,7 +22,7 @@ jobs:
         working-directory: back
       - uses: oke-py/npm-audit-action@v5
         with:
-          working-directory: back
+          working_directory: back
           audit_level: moderate
           github_token: ${{ secrets.GITHUB_TOKEN }}
           issue_labels: vulnerability,test
