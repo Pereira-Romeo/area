@@ -1,0 +1,1 @@
+ALTER TABLE "users" ALTER COLUMN "password" SET DATA TYPE varchar(128) USING "password"::varchar(128);
