@@ -59,3 +59,7 @@ if [[ $created_db -eq 1 && $created_back -eq 1 ]]; then
 elif [[ $created_db -eq 1 || $created_back -eq 1 ]]; then
   echo "warning: only one of $DB_ENV / $BACK_ENV was created, so their passwords may not match" >&2
 fi
+
+if [[ $created_back -eq 1 ]]; then
+  replace_in_file "$BACK_ENV" "s|^(JWT_SECRET=).*|\1$(generate_password)|"
+fi
