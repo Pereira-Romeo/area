@@ -11,6 +11,6 @@ export const users = snakeCase.table("users", {
   email: varchar({ length: 255 }).notNull().unique(),
   password: varchar({ length: 128 }).notNull(),
   enabled: boolean().notNull().default(true), //Used if we add admin panel to de-activate account
-  emailVerified: boolean().notNull().default(false),
+  emailVerified: boolean().notNull().default(true),
   createdAt: timestamp().defaultNow().notNull()
 });
