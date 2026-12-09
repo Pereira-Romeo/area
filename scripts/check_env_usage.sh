@@ -17,20 +17,16 @@ done
 ###
 ### Cut env var to have only the value
 ###
-first_trimed_var=""
-last_trimed_var=""
+trimed_var=""
 for var in ${vars[@]}; do
-    first_trimed_var+="${var%%=*}"
-    first_trimed_var+='\|'
-    last_trimed_var+="${var#*=}"
-    last_trimed_var+='\|'
+    trimed_var+="${var#*=}"
+    trimed_var+='\|'
 done
 to_check=""
 warning=""
 error=""
-if [ "$last_trimed_var" != "" ]; then # If some env var are found then check all file
-    first_trimed_var="${first_trimed_var%\\*}"
-    last_trimed_var="${last_trimed_var%\\*}"
+if [ "$trimed_var" != "" ]; then # If some env var are found then check all file
+    trimed_var="${trimed_var%\\*}"
 
     ## Check all call to env variables
     while IFS= read -r ligne; do
@@ -43,7 +39,7 @@ if [ "$last_trimed_var" != "" ]; then # If some env var are found then check all
                 to_check+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
             fi
         fi
-    done < <(grep -rn "$first_trimed_var" .)
+    done < <(grep -rn "process.env." .)
 
     ## Check all usage of env value
     while IFS= read -r ligne; do
@@ -54,7 +50,7 @@ if [ "$last_trimed_var" != "" ]; then # If some env var are found then check all
         elif [ "$extention" != "env" ] && [ "$extention" != "example" ]; then
             error+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
         fi
-    done < <(grep -rn "$last_trimed_var" .)
+    done < <(grep -rn "$trimed_var" .)
 fi
 
 ###
