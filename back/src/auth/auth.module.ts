@@ -13,15 +13,18 @@ import { APP_GUARD } from "@nestjs/core";
     UsersModule,
     JwtModule.register({
       secret: env.JWT_SECRET,
-      signOptions: { algorithm: "HS256", expiresIn: env.JWT_EXPIRES_IN_SECONDS },
+      signOptions: {
+        algorithm: "HS256",
+        expiresIn: env.JWT_EXPIRES_IN_SECONDS
+      },
       verifyOptions: { algorithms: ["HS256"] } //only accept the algorithm we sign with
-   })
+    })
   ],
   controllers: [AuthController],
   providers: [
     AuthService,
     PasswordHasher,
-    { provide: APP_GUARD, useClass: AuthGuard}
+    { provide: APP_GUARD, useClass: AuthGuard }
   ]
 })
 export class AuthModule {}

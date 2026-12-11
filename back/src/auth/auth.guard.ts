@@ -50,7 +50,9 @@ export class AuthGuard implements CanActivate {
     return true;
   }
 
-  private extractBearerToken(request: AuthenticatedRequest): string | undefined {
+  private extractBearerToken(
+    request: AuthenticatedRequest
+  ): string | undefined {
     const [type, token] = request.headers.authorization?.split(" ") ?? [];
     return type === "Bearer" && token ? token : undefined;
   }

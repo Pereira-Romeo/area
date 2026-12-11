@@ -20,7 +20,10 @@ export class OAuthController {
   //it is a POST returning the url because a browser redirect can't carry the Authorization header.
   @Post(":provider/start")
   @HttpCode(200)
-  start(@Param("provider") provider: string, @CurrentUser() user: AuthenticatedUser) {
+  start(
+    @Param("provider") provider: string,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
     return this.oauth.startConnection(user.id, provider);
   }
 
@@ -30,14 +33,20 @@ export class OAuthController {
   @Public()
   @Get(":provider/callback")
   @Redirect()
-  async callback(@Param("provider") provider: string, @Query() query: Record<string, unknown>) {
+  async callback(
+    @Param("provider") provider: string,
+    @Query() query: Record<string, unknown>
+  ) {
     const result = await this.oauth.completeConnection(provider, query);
     return { url: this.oauth.resultRedirectUrl(provider, result) };
   }
 
   @Delete(":provider")
   @HttpCode(204)
-  disconnect(@Param("provider") provider: string, @CurrentUser() user: AuthenticatedUser) {
+  disconnect(
+    @Param("provider") provider: string,
+    @CurrentUser() user: AuthenticatedUser
+  ) {
     return this.oauth.disconnect(user.id, provider);
   }
 }
@@ -48,7 +57,8 @@ registry.registerPath({
   method: "get",
   path: "/oauth/providers",
   tags: ["oauth"],
-  summary: "List the services the user can connect, and the state of each connection",
+  summary:
+    "List the services the user can connect, and the state of each connection",
   responses: {
     200: {
       description: "Providers",
@@ -62,7 +72,8 @@ registry.registerPath({
   method: "post",
   path: "/oauth/{provider}/start",
   tags: ["oauth"],
-  summary: "Start connecting a service: returns where to send the user's browser",
+  summary:
+    "Start connecting a service: returns where to send the user's browser",
   request: { params: providerParamsSchema },
   responses: {
     200: {
@@ -72,7 +83,8 @@ registry.registerPath({
     401: { description: "Missing or invalid token" },
     404: { description: "Unknown provider" },
     503: {
-      description: "Provider known but not configured on this server (enabled = false)"
+      description:
+        "Provider known but not configured on this server (enabled = false)"
     }
   }
 });

@@ -15,15 +15,20 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(86400), //def: one day
 
-
   //--------------- OAuth setup ----------------------------------//
   //32 bytes in hex (64 characters), encrypts third party tokens in the database. Generate: openssl rand -hex 32
-  OAUTH_TOKEN_ENCRYPTION_KEY: z.string().regex(/^[0-9a-fA-F]{64}$/, "must be 64 hex characters (32 bytes), generate with: openssl rand -hex 32"),
+  OAUTH_TOKEN_ENCRYPTION_KEY: z
+    .string()
+    .regex(
+      /^[0-9a-fA-F]{64}$/,
+      "must be 64 hex characters (32 bytes), generate with: openssl rand -hex 32"
+    ),
   //public address of this backend, as reachable by the user's browser. The callback registered at each provider is <this>/oauth/<provider>/callback (e.g.: https://localhost:8080/oauth/github/callback)
   OAUTH_REDIRECT_BASE_URL: z.url().default("http://localhost:8080"),
   //where the browser is sent after a connection attempt (the front adds ?provider=...&status=ok|error&reason=...)
-  OAUTH_RESULT_REDIRECT_URL: z.url().default("http://localhost:5173/connections"),
-
+  OAUTH_RESULT_REDIRECT_URL: z
+    .url()
+    .default("http://localhost:5173/connections"),
 
   //--------------- Providers ------------------------------------//
   //a provider is only enabled when both of its values are set

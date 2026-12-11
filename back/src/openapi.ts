@@ -21,7 +21,7 @@ export function buildOpenApiDocument() {
     openapi: "3.1.0",
     info: { title: "AREA API", version: "0.0.1" },
     security: [{ bearerAuth: [] }]
- });
+  });
 }
 
 //docs: /docs/scalar (default, /docs redirects here), /docs/swagger.

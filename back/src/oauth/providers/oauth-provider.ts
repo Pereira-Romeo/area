@@ -44,7 +44,10 @@ export interface OidcProvider extends OAuthProviderBase {
   //when set, the userinfo endpoint is called and its claims are merged into the ID token's (for names that aren't in the ID token)
   userinfoEndpoint?: string;
   //picks the account out of the claims. Default: id = sub, name = first of preferred_username, display_name, name, email, sub
-  accountFromClaims?(claims: Record<string, unknown>): { id: string; name: string };
+  accountFromClaims?(claims: Record<string, unknown>): {
+    id: string;
+    name: string;
+  };
 }
 
 export type OAuthProvider = OAuth2Provider | OidcProvider;

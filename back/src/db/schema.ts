@@ -21,11 +21,17 @@ export const users = snakeCase.table("users", {
 //  oidc    -> an identity (issuer + subject); tokens only if the provider gave some
 //  openid2 -> an identity only (ex: steam id), no secret at all
 //credentials are stored encrypted (see oauth/token-cipher.ts), never in clear text.
-export const connections = snakeCase.table("connections", {
+export const connections = snakeCase.table(
+  "connections",
+  {
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
-    userId: integer().notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: integer()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     provider: varchar({ length: 64 }).notNull(), //id of the provider, ex: "github"
-    kind: varchar({ length: 16 }).$type<"oauth2" | "oidc" | "openid2">().notNull(),
+    kind: varchar({ length: 16 })
+      .$type<"oauth2" | "oidc" | "openid2">()
+      .notNull(),
     externalId: varchar({ length: 255 }).notNull(), //the user's id on the provider (github id, steam id, oidc "sub"...)
     displayName: varchar({ length: 255 }).notNull(), //shown to the user, ex: github login
     accessToken: text(), //encrypted. null for identity-only connections (opendid2)
@@ -33,7 +39,10 @@ export const connections = snakeCase.table("connections", {
     expiresAt: timestamp({ withTimezone: true }), //null when there is no token or it doesn't expire (github OAuth apps)
     scopes: text().notNull().default(""), //space separated
     //needs_reconnect: the provider refused our refresh token, workflows using it must pause until the user reconnects
-    status: varchar({ length: 32 }).$type<"active" | "needs_reconnect">().notNull().default("active"),
+    status: varchar({ length: 32 })
+      .$type<"active" | "needs_reconnect">()
+      .notNull()
+      .default("active"),
     lastError: text(),
     createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp({ withTimezone: true }).defaultNow().notNull()
@@ -49,7 +58,10 @@ export const connections = snakeCase.table("connections", {
 export const connectionStates = snakeCase.table("connection_states", {
   state: varchar({ length: 128 }).primaryKey(), //random value sent to the provider and returned on callback
   //link: a logged in user attaches an account. login: nobody is logged in yet (userId is null), the callback finds or creates the user.
-  purpose: varchar({ length: 16 }).$type<"link" | "login">().notNull().default("link"),
+  purpose: varchar({ length: 16 })
+    .$type<"link" | "login">()
+    .notNull()
+    .default("link"),
   userId: integer().references(() => users.id, { onDelete: "cascade" }), //null for purpose = login
   provider: varchar({ length: 64 }).notNull(),
   codeVerifier: text().notNull(), //PKCE secret, never leaves the backend

@@ -5,7 +5,10 @@ import type { OAuth2Provider } from "./oauth-provider.js";
 //  Authorization callback URL: <OAUTH_REDIRECT_BASE_URL>/oauth/github/callback   (ex: http://localhost:8080/oauth/github/callback)
 //then put the Client ID and a generated Client secret in GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET.
 //github OAuth app tokens don't expire and have no refresh token.
-export function githubProvider(config: { clientId?: string; clientSecret?: string }): OAuth2Provider {
+export function githubProvider(config: {
+  clientId?: string;
+  clientSecret?: string;
+}): OAuth2Provider {
   return {
     //without both values github is still listed, but can't be connected
     kind: "oauth2",
@@ -27,7 +30,8 @@ export function githubProvider(config: { clientId?: string; clientSecret?: strin
           "User-Agent": "area-backend" //github rejects requests without one
         }
       });
-      if (!response.ok) throw new Error(`github /user answered ${response.status}`);
+      if (!response.ok)
+        throw new Error(`github /user answered ${response.status}`);
       const user = (await response.json()) as { id: number; login: string };
       return { id: String(user.id), name: user.login };
     }

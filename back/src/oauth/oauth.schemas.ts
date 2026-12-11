@@ -12,11 +12,17 @@ export const providerListResponseSchema = z.array(
   z.object({
     id: z.string(),
     displayName: z.string(),
-    kind: z.enum(["oauth2", "oidc", "openid2"]).describe("how the account is linked"),
+    kind: z
+      .enum(["oauth2", "oidc", "openid2"])
+      .describe("how the account is linked"),
     enabled: z
       .boolean()
-      .describe("false when the server has no credentials for it: show it greyed out, start would answer 503"),
-    scopes: z.array(z.string()).describe("requested when connecting, can be empty"),
+      .describe(
+        "false when the server has no credentials for it: show it greyed out, start would answer 503"
+      ),
+    scopes: z
+      .array(z.string())
+      .describe("requested when connecting, can be empty"),
     connection: z
       .object({
         accountName: z.string(),
