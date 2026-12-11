@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "areas": "Mes AREA",
+    "newArea": "Nouvelle AREA",
+    "services": "Services",
+    "history": "Historique",
+    "account": "Mon compte",
+    "login": "Connexion"
+  },
+  "errors": {
+    "noServer": "Indiquez d'abord l'adresse du serveur.",
+    "unreachable": "Serveur injoignable. Vérifiez l'adresse et votre connexion.",
+    "http": "La requête a échoué (code {{status}}).",
+    "oidc": "OpenID Connect n'est pas encore disponible.",
+    "unknown": "Une erreur est survenue."
+  },
+  "fields": {
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "newPassword": "Mot de passe (8 caractères minimum)"
+  },
+  "home": {
+    "title": "Automatisez vos services, sans effort",
+    "start": "Commencer",
+    "step1Title": "Choisissez vos services",
+    "step1Text": "Abonnez-vous aux services que vous utilisez déjà.",
+    "step2Title": "Composez une AREA",
+    "step2Text": "Reliez un déclencheur à une ou plusieurs réactions, avec une condition si besoin.",
+    "step3Title": "Laissez-la tourner",
+    "step3Text": "AREA surveille et agit pour vous. Retrouvez chaque exécution dans l'historique."
+  },
+  "login": {
+    "title": "Connexion",
+    "submit": "Se connecter",
+    "or": "ou",
+    "oidc": "Continuer avec OpenID Connect",
+    "noAccount": "Pas encore de compte ?",
+    "signup": "Créer un compte"
+  },
+  "signup": {
+    "title": "Inscription",
+    "submit": "Créer mon compte",
+    "haveAccount": "Déjà un compte ?",
+    "login": "Se connecter"
+  }
+}

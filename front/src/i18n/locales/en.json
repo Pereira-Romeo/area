@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "areas": "My AREAs",
+    "newArea": "New AREA",
+    "services": "Services",
+    "history": "History",
+    "account": "My account",
+    "login": "Login"
+  },
+  "errors": {
+    "noServer": "Set the server address first.",
+    "unreachable": "Cannot reach the server. Check the address and your connection.",
+    "http": "The request failed (code {{status}}).",
+    "oidc": "OpenID Connect is not available yet.",
+    "unknown": "Something went wrong."
+  },
+  "fields": {
+    "email": "Email address",
+    "password": "Password",
+    "newPassword": "Password (8 characters minimum)"
+  },
+  "home": {
+    "title": "Automate your services, effortlessly",
+    "start": "Get started",
+    "step1Title": "Pick your services",
+    "step1Text": "Subscribe to the services you already use.",
+    "step2Title": "Build an AREA",
+    "step2Text": "Link a trigger to one or more reactions, with a condition if needed.",
+    "step3Title": "Let it run",
+    "step3Text": "AREA watches and acts for you. Every run is kept in the history."
+  },
+  "login": {
+    "title": "Login",
+    "submit": "Login",
+    "or": "or",
+    "oidc": "Continue with OpenID Connect",
+    "noAccount": "No account yet?",
+    "signup": "Sign up"
+  },
+  "signup": {
+    "title": "Sign up",
+    "submit": "Create my account",
+    "haveAccount": "Already have an account?",
+    "login": "Login"
+  }
+}
