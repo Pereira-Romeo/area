@@ -23,6 +23,7 @@ Figma file: [Mockup](https://www.figma.com/design/PdpIaghCdRfJQAUrbR8TzQ/Sans-ti
 ## 3. Android app
 
 ![Android - menu](design/android-menu-mockup.png)
+![Android - menu](design/android-server-mockup.png)
 
 | Choice | Why |
 |---|---|
