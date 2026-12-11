@@ -1,0 +1,7 @@
+{
+  "appId": "com.area.app",
+  "appName": "AREA",
+  "webDir": "dist",
+  "server": { "cleartext": true },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
