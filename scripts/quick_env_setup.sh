@@ -15,7 +15,7 @@ generate_password() {
   if command -v openssl >/dev/null 2>&1; then
     openssl rand -hex 32
   else
-    head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
+    head -c 32 /dev/urandom | od -An -v -tx1 | tr -d ' \n'
   fi
 }
 
@@ -62,4 +62,5 @@ fi
 
 if [[ $created_back -eq 1 ]]; then
   replace_in_file "$BACK_ENV" "s|^(JWT_SECRET=).*|\1$(generate_password)|"
+  replace_in_file "$BACK_ENV" "s|^(OAUTH_TOKEN_ENCRYPTION_KEY=).*|\1$(generate_password)|"
 fi

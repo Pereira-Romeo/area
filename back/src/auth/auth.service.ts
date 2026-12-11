@@ -27,7 +27,8 @@ export class AuthService {
     const user = await this.users.findByEmail(body.email.toLowerCase());
 
     //same work and same error whether the email exists or not, prevent user enumeration.
-    if (!user) {
+    //an account without a password (created through an outside login) can't log in this way: it counts as "not found" too.
+    if (!user || user.password === null) {
       await this.hasher.verifyAgainstDummy(body.password);
       throw new UnauthorizedException("Invalid credentials");
     }
