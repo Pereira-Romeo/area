@@ -1,4 +1,13 @@
 {
+  "common": {
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save"
+  },
+  "language": {
+    "label": "Language"
+  },
   "nav": {
     "label": "Main navigation",
     "home": "Home",
@@ -7,7 +16,9 @@
     "services": "Services",
     "history": "History",
     "account": "My account",
-    "login": "Login"
+    "server": "Server",
+    "login": "Login",
+    "signup": "Sign up"
   },
   "errors": {
     "noServer": "Set the server address first.",
@@ -17,9 +28,11 @@
     "unknown": "Something went wrong."
   },
   "fields": {
+    "username": "Username",
     "email": "Email address",
     "password": "Password",
-    "newPassword": "Password (8 characters minimum)"
+    "newPassword": "Password (8 characters minimum)",
+    "code": "Confirmation code"
   },
   "home": {
     "title": "Automate your services, effortlessly",
@@ -30,6 +43,25 @@
     "step2Text": "Link a trigger to one or more reactions, with a condition if needed.",
     "step3Title": "Let it run",
     "step3Text": "AREA watches and acts for you. Every run is kept in the history."
+  },
+  "menu": {
+    "title": "Home",
+    "areas": "My AREAs",
+    "areasText": "Review, enable or delete your automations.",
+    "newArea": "New AREA",
+    "newAreaText": "Link a trigger to reactions.",
+    "services": "Services",
+    "servicesText": "Choose the services you are subscribed to.",
+    "history": "History",
+    "historyText": "See what your AREAs did.",
+    "greeting": "Hello, {{name}}"
+  },
+  "server": {
+    "title": "Server",
+    "description": "Address of the AREA server, for example http://192.168.1.10:8080.",
+    "address": "Server address",
+    "save": "Save",
+    "saved": "Address saved."
   },
   "login": {
     "title": "Login",
@@ -44,5 +76,57 @@
     "submit": "Create my account",
     "haveAccount": "Already have an account?",
     "login": "Login"
+  },
+  "confirm": {
+    "title": "Confirm your account",
+    "description": "Enter the code you received to activate your account.",
+    "submit": "Confirm",
+    "doneTitle": "Account confirmed",
+    "doneDescription": "You can now log in."
+  },
+  "areas": {
+    "title": "My AREAs",
+    "empty": "You have no AREA yet.",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "enable": "Enable",
+    "disable": "Disable",
+    "enableLabel": "Enable {{name}}",
+    "disableLabel": "Disable {{name}}",
+    "deleteLabel": "Delete {{name}}",
+    "deleteTitle": "Delete this AREA?",
+    "deleteText": "\"{{name}}\" will be deleted. This cannot be undone.",
+    "create": "Create an AREA"
+  },
+  "history": {
+    "title": "History",
+    "empty": "Nothing has run yet.",
+    "status": {
+      "success": "success",
+      "failed": "failed",
+      "skipped": "skipped"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subscribed": "Subscribed",
+    "subscribe": "Subscribe to {{name}}",
+    "unsubscribe": "Unsubscribe from {{name}}",
+    "subscribeShort": "Subscribe",
+    "unsubscribeShort": "Unsubscribe"
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "updated": "Username updated.",
+    "logout": "Log out",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteText": "This permanently deletes your account, your AREAs and your subscriptions. It cannot be undone.",
+    "deleteConfirm": "Delete my account"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Go back home"
   }
 }

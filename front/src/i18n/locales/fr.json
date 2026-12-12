@@ -1,4 +1,13 @@
 {
+  "common": {
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "save": "Enregistrer"
+  },
+  "language": {
+    "label": "Langue"
+  },
   "nav": {
     "label": "Navigation principale",
     "home": "Accueil",
@@ -7,7 +16,9 @@
     "services": "Services",
     "history": "Historique",
     "account": "Mon compte",
-    "login": "Connexion"
+    "server": "Serveur",
+    "login": "Connexion",
+    "signup": "Inscription"
   },
   "errors": {
     "noServer": "Indiquez d'abord l'adresse du serveur.",
@@ -17,9 +28,11 @@
     "unknown": "Une erreur est survenue."
   },
   "fields": {
+    "username": "Nom d'utilisateur",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
-    "newPassword": "Mot de passe (8 caractères minimum)"
+    "newPassword": "Mot de passe (8 caractères minimum)",
+    "code": "Code de confirmation"
   },
   "home": {
     "title": "Automatisez vos services, sans effort",
@@ -30,6 +43,25 @@
     "step2Text": "Reliez un déclencheur à une ou plusieurs réactions, avec une condition si besoin.",
     "step3Title": "Laissez-la tourner",
     "step3Text": "AREA surveille et agit pour vous. Retrouvez chaque exécution dans l'historique."
+  },
+  "menu": {
+    "title": "Accueil",
+    "areas": "Mes AREA",
+    "areasText": "Consultez, activez ou supprimez vos automatisations.",
+    "newArea": "Nouvelle AREA",
+    "newAreaText": "Reliez un déclencheur à des réactions.",
+    "services": "Services",
+    "servicesText": "Choisissez les services auxquels vous êtes abonné.",
+    "history": "Historique",
+    "historyText": "Voyez ce que vos AREA ont fait.",
+    "greeting": "Bonjour, {{name}}"
+  },
+  "server": {
+    "title": "Serveur",
+    "description": "Adresse du serveur AREA, par exemple http://192.168.1.10:8080.",
+    "address": "Adresse du serveur",
+    "save": "Enregistrer",
+    "saved": "Adresse enregistrée."
   },
   "login": {
     "title": "Connexion",
@@ -44,5 +76,57 @@
     "submit": "Créer mon compte",
     "haveAccount": "Déjà un compte ?",
     "login": "Se connecter"
+  },
+  "confirm": {
+    "title": "Confirmer le compte",
+    "description": "Saisissez le code reçu pour activer votre compte.",
+    "submit": "Confirmer",
+    "doneTitle": "Compte confirmé",
+    "doneDescription": "Vous pouvez maintenant vous connecter."
+  },
+  "areas": {
+    "title": "Mes AREA",
+    "empty": "Vous n'avez encore aucune AREA.",
+    "enabled": "Activée",
+    "disabled": "Désactivée",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "enableLabel": "Activer {{name}}",
+    "disableLabel": "Désactiver {{name}}",
+    "deleteLabel": "Supprimer {{name}}",
+    "deleteTitle": "Supprimer cette AREA ?",
+    "deleteText": "« {{name}} » sera supprimée. Cette action est définitive.",
+    "create": "Créer une AREA"
+  },
+  "history": {
+    "title": "Historique",
+    "empty": "Rien ne s'est encore exécuté.",
+    "status": {
+      "success": "réussi",
+      "failed": "échoué",
+      "skipped": "ignoré"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subscribed": "Abonné",
+    "subscribe": "S'abonner à {{name}}",
+    "unsubscribe": "Se désabonner de {{name}}",
+    "subscribeShort": "S'abonner",
+    "unsubscribeShort": "Se désabonner"
+  },
+  "account": {
+    "title": "Mon compte",
+    "profile": "Profil",
+    "updated": "Nom d'utilisateur mis à jour.",
+    "logout": "Se déconnecter",
+    "delete": "Supprimer mon compte",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteText": "Votre compte, vos AREA et vos abonnements seront supprimés définitivement.",
+    "deleteConfirm": "Supprimer mon compte"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil"
   }
 }
