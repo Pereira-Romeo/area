@@ -128,5 +128,45 @@
   "notFound": {
     "title": "Page introuvable",
     "back": "Retour à l'accueil"
+  },
+  "builder": {
+    "title": "Nouvelle AREA",
+    "name": "Nom",
+    "service": "Service",
+    "action": "Action",
+    "reactionsTitle": "Réactions",
+    "reaction": "Réaction",
+    "addReaction": "Ajouter une réaction",
+    "removeNode": "Supprimer node_{{n}}",
+    "insertIn": "Insérer dans {{label}}",
+    "chooseValue": "Choisir une valeur",
+    "condition": "Condition",
+    "addCondition": "Ajouter une condition",
+    "valueToTest": "Valeur à tester",
+    "operator": "Opérateur",
+    "comparedWith": "Comparée à",
+    "ifTrue": "Si la condition est vraie",
+    "otherwise": "Sinon",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "needServices": "Abonnez-vous à un service avec une Action et à un service avec une Réaction dans",
+    "needServicesLink": "Services",
+    "op": {
+      "equals": "est égal à",
+      "not_equals": "est différent de",
+      "contains": "contient",
+      "greater": "est supérieur à",
+      "less": "est inférieur à",
+      "exists": "existe"
+    },
+    "err": {
+      "name": "Donnez un nom à l'AREA.",
+      "chooseReaction": "{{node}} : choisissez une réaction.",
+      "required": "{{node}} : « {{label}} » est obligatoire.",
+      "undeclared": "{{node}} : {{ref}} n'est pas une valeur déclarée avant ce nœud.",
+      "condRef": "Condition : choisissez une valeur à tester.",
+      "condValue": "Condition : renseignez la valeur de comparaison.",
+      "atLeastOne": "Ajoutez au moins une réaction."
+    }
   }
 }

@@ -128,5 +128,45 @@
   "notFound": {
     "title": "Page not found",
     "back": "Go back home"
+  },
+  "builder": {
+    "title": "New AREA",
+    "name": "Name",
+    "service": "Service",
+    "action": "Action",
+    "reactionsTitle": "REActions",
+    "reaction": "REAction",
+    "addReaction": "Add a REAction",
+    "removeNode": "Remove node_{{n}}",
+    "insertIn": "Insert in {{label}}",
+    "chooseValue": "Choose a value",
+    "condition": "Condition",
+    "addCondition": "Add a condition",
+    "valueToTest": "Value to test",
+    "operator": "Operator",
+    "comparedWith": "Compared with",
+    "ifTrue": "If the condition is true",
+    "otherwise": "Otherwise",
+    "save": "Save",
+    "cancel": "Cancel",
+    "needServices": "Subscribe to a service with an Action and a service with a REAction in",
+    "needServicesLink": "Services",
+    "op": {
+      "equals": "equals",
+      "not_equals": "does not equal",
+      "contains": "contains",
+      "greater": "is greater than",
+      "less": "is less than",
+      "exists": "exists"
+    },
+    "err": {
+      "name": "Give the AREA a name.",
+      "chooseReaction": "{{node}}: choose a REAction.",
+      "required": "{{node}}: \"{{label}}\" is required.",
+      "undeclared": "{{node}}: {{ref}} is not a value declared before this node.",
+      "condRef": "Condition: choose a value to test.",
+      "condValue": "Condition: fill in the value to compare with.",
+      "atLeastOne": "Add at least one REAction."
+    }
   }
 }
