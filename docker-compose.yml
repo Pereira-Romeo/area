@@ -36,7 +36,37 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  web:
+    build:
+      context: ./front
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    environment:
+      API_URL: http://back:3000
+    volumes:
+      - apk:/apk:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    depends_on:
+      back:
+        condition: service_healthy
+
+  apk:
+    profiles: ["apk"]
+    build:
+      context: ./front
+      dockerfile: Dockerfile.apk
+    volumes:
+      - apk:/apk
 
 volumes:
   db-data:
-
+  apk:

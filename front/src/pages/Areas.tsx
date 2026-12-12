@@ -19,8 +19,6 @@ export default function Areas() {
   async function load() {
     try {
       console.log("SetWorkflows", " Get Catalog");
-      setWorkflows(null);
-      setCatalog(null);
     } catch (err) {
       setError(errorText(err, t));
     }

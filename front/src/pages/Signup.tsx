@@ -2,10 +2,11 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { signup } from "../api";
+import { login, signup } from "../api";
 import PublicHeader from "../components/PublicHeader";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
+import { useAuth } from "../auth";
 
 export default function Signup() {
   const { t } = useTranslation();
@@ -14,6 +15,7 @@ export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const { user, setUser } = useAuth();
   usePageTitle(t("signup.title"));
 
   async function handleSubmit(e: FormEvent) {
@@ -21,7 +23,8 @@ export default function Signup() {
     setError("");
     try {
       await signup(name, email, password);
-      navigate("/login", { state: { created: true } });
+      setUser(await login(email, password));
+      navigate("/app");
     } catch (err) {
       setError(errorText(err, t));
     }

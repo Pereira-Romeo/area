@@ -12,7 +12,7 @@ export default function Account() {
   const { t } = useTranslation();
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
-  const [username, setUsername] = useState(user ? user.username : "");
+  const [username, setUsername] = useState(user ? user.email : "");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
@@ -24,7 +24,6 @@ export default function Account() {
     setError("");
     try {
       console.log("Update User", username);
-      setUser(username);
       setMessage(t("account.updated"));
     } catch (err) {
       setError(errorText(err, t));
@@ -66,7 +65,7 @@ export default function Account() {
         <h2>{t("account.profile")}</h2>
         <dl>
           <dt>{t("fields.username")}</dt>
-          <dd>{user ? user.username : ""}</dd>
+          <dd>{user ? user.email : ""}</dd>
           <dt>{t("fields.email")}</dt>
           <dd>{user ? user.email : ""}</dd>
         </dl>

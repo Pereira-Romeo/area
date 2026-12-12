@@ -13,7 +13,7 @@ export default function Menu() {
     <>
       <div className="page-head">
         <div>
-          <h1>{t("menu.greeting", { name: user ? user.username : "" })}</h1>
+          <h1>{t("menu.greeting", { name: user ? user.email : "" })}</h1>
         </div>
       </div>
       <div className="grid-2">

@@ -49,4 +49,4 @@ export type Run = {
   steps: RunStep[];
 };
 
-export type User = { email: string };
+export type User = { email: string, };

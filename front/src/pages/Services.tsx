@@ -15,8 +15,6 @@ export default function Services() {
   async function load() {
     try {
       console.log("Reaching for catalog and subscriptions");
-      const catalog = null;
-      console.log("setServices to:", catalog.services);
       setServices([]);
       setSubscribed([]);
     } catch (err) {

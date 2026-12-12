@@ -34,15 +34,6 @@ export default function Builder() {
     async function load() {
       try {
         console.log("Get catalog, get subscribed)");
-        const catalog = null;
-        const subscribed = null;
-        const mine = catalog.services.filter((s) => subscribed.includes(s.id));
-        setServices(mine);
-        const first = mine.find((s) => s.actions.length > 0);
-        if (first) {
-          setActionService(first.id);
-          setActionId(first.actions[0].id);
-        }
       } catch (err) {
         setLoadError(errorText(err, t));
       }

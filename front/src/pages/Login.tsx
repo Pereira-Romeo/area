@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { login, loginWithOidc } from "../api";
+import { login } from "../api";
 import { useAuth } from "../auth";
 import PublicHeader from "../components/PublicHeader";
 import { errorText } from "../i18n/errors";
@@ -36,7 +36,6 @@ export default function Login() {
   async function handleOidc() {
     setError("");
     try {
-      setUser(await loginWithOidc());
       navigate("/app");
     } catch (err) {
       setError(errorText(err, t));
@@ -84,10 +83,6 @@ export default function Login() {
             </div>
             <button className="btn btn-primary btn-block">{t("login.submit")}</button>
           </form>
-          <p className="divider">{t("login.or")}</p>
-          <button className="btn btn-block" onClick={handleOidc}>
-            {t("login.oidc")}
-          </button>
           <p className="auth-links">
             {t("login.noAccount")} <Link to="/signup">{t("login.signup")}</Link>
           </p>
