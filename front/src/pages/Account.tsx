@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { deleteAccount, logout, updateUsername } from "../api";
+import {logout} from "../api";
 import { useAuth } from "../auth";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { errorText } from "../i18n/errors";
@@ -23,7 +23,8 @@ export default function Account() {
     setMessage("");
     setError("");
     try {
-      setUser(await updateUsername(username));
+      console.log("Update User", username);
+      setUser(username);
       setMessage(t("account.updated"));
     } catch (err) {
       setError(errorText(err, t));
@@ -40,7 +41,7 @@ export default function Account() {
     setConfirming(false);
     setError("");
     try {
-      await deleteAccount();
+      console.log("Account deleted"),
       setUser(null);
       navigate("/");
     } catch (err) {

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getRuns } from "../api";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
 import type { Run } from "../types";
@@ -15,7 +14,8 @@ export default function History() {
   useEffect(() => {
     async function load() {
       try {
-        setRuns(await getRuns());
+        console.log("searching for run history");
+        setRuns([]);
       } catch (err) {
         setError(errorText(err, t));
       }

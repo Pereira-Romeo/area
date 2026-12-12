@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { deleteWorkflow, getCatalog, getWorkflows, setWorkflowEnabled } from "../api";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -19,8 +18,9 @@ export default function Areas() {
 
   async function load() {
     try {
-      setWorkflows(await getWorkflows());
-      setCatalog(await getCatalog());
+      console.log("SetWorkflows", " Get Catalog");
+      setWorkflows(null);
+      setCatalog(null);
     } catch (err) {
       setError(errorText(err, t));
     }
@@ -46,7 +46,7 @@ export default function Areas() {
   async function handleToggle(workflow: Workflow) {
     setError("");
     try {
-      await setWorkflowEnabled(workflow.id, !workflow.enabled);
+      console.log("Enabled workflow: ", "id:", workflow.id);
       load();
     } catch (err) {
       setError(errorText(err, t));
@@ -57,7 +57,7 @@ export default function Areas() {
     setToDelete(null);
     setError("");
     try {
-      await deleteWorkflow(workflow.id);
+      console.log("Deleteing workflow with id:", workflow.id);
       load();
     } catch (err) {
       setError(errorText(err, t));

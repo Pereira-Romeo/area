@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { confirm } from "../api";
 import PublicHeader from "../components/PublicHeader";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -20,7 +19,7 @@ export default function Confirm() {
     e.preventDefault();
     setError("");
     try {
-      await confirm(username, code);
+      console.log(username, code);
       setDone(true);
     } catch (err) {
       setError(errorText(err, t));

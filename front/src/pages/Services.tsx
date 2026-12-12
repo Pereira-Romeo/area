@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getCatalog, getSubscriptions, subscribe, unsubscribe } from "../api";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
 import type { Service } from "../types";
@@ -15,9 +14,11 @@ export default function Services() {
 
   async function load() {
     try {
-      const catalog = await getCatalog();
-      setServices(catalog.services);
-      setSubscribed(await getSubscriptions());
+      console.log("Reaching for catalog and subscriptions");
+      const catalog = null;
+      console.log("setServices to:", catalog.services);
+      setServices([]);
+      setSubscribed([]);
     } catch (err) {
       setError(errorText(err, t));
     }
@@ -32,9 +33,9 @@ export default function Services() {
     setError("");
     try {
       if (subscribed.includes(service.id)) {
-        await unsubscribe(service.id);
+        console.log("unsubsribe to ", service.id);
       } else {
-        await subscribe(service.id);
+        console.log("Now subsribe to ", service.id);
       }
       load();
     } catch (err) {

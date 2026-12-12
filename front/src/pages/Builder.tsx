@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { createWorkflow, getCatalog, getSubscriptions } from "../api";
 import ReactionList from "../components/ReactionList";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -34,8 +33,9 @@ export default function Builder() {
   useEffect(() => {
     async function load() {
       try {
-        const catalog = await getCatalog();
-        const subscribed = await getSubscriptions();
+        console.log("Get catalog, get subscribed)");
+        const catalog = null;
+        const subscribed = null;
         const mine = catalog.services.filter((s) => subscribed.includes(s.id));
         setServices(mine);
         const first = mine.find((s) => s.actions.length > 0);
@@ -176,7 +176,7 @@ export default function Builder() {
     }
 
     try {
-      await createWorkflow(draft);
+      console.log("Creating workflow: ", draft);
       navigate("/app/areas");
     } catch (err) {
       setErrors([errorText(err, t)]);
