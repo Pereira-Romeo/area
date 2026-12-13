@@ -5,7 +5,7 @@ export interface OutputField {
   type: "string" | "number" | "boolean";
   description: string;
 }
-export interface Event {
+export interface WorkflowEvent {
   id: string;
   payload: Outputs;
 }
@@ -45,7 +45,7 @@ export type ActionDef = ActionBase &
           ctx: ConnectorContext,
           params: any,
           cursor: unknown
-        ): Promise<{ events: Event[]; cursor: unknown }>;
+        ): Promise<{ events: WorkflowEvent[]; cursor: unknown }>;
       }
     | {
         kind: "webhook";
@@ -56,7 +56,7 @@ export type ActionDef = ActionBase &
         ): Promise<{ externalId: string }>;
         unsubscribe(ctx: ConnectorContext, externalId: string): Promise<void>;
         verify(req: unknown): boolean;
-        parse(req: unknown): Event[];
+        parse(req: unknown): WorkflowEvent[];
       }
     | { kind: "cron" }
     | { kind: "manual" }
