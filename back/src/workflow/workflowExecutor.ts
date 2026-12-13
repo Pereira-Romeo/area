@@ -51,7 +51,7 @@ export class WorkflowExecutor {
       auth: ServiceDef["auth"],
       signal: AbortSignal
     ) => Promise<ConnectorContext>
-  ) { }
+  ) {}
 
   async run(
     wf: WorkflowDef,
@@ -127,7 +127,13 @@ export class WorkflowExecutor {
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     if (signal.aborted) return reject(signal.reason);
-    const onAbort = () => { clearTimeout(t); reject(signal.reason); };
-    const t = setTimeout(() => { signal.removeEventListener('abort', onAbort); resolve(); }, ms);
-    signal.addEventListener('abort', onAbort, { once: true });
+    const onAbort = () => {
+      clearTimeout(t);
+      reject(signal.reason);
+    };
+    const t = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
   });
