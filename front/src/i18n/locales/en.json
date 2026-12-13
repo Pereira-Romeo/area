@@ -1,0 +1,217 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "areas": "My AREAs",
+    "newArea": "New AREA",
+    "services": "Services",
+    "history": "History",
+    "account": "My account",
+    "server": "Server",
+    "login": "Login",
+    "signup": "Sign up"
+  },
+  "errors": {
+    "noServer": "Set the server address first.",
+    "unreachable": "Cannot reach the server. Check the address and your connection.",
+    "http": "The request failed (code {{status}}).",
+    "oidc": "OpenID Connect is not available yet.",
+    "unknown": "Something went wrong."
+  },
+  "fields": {
+    "name": "Name",
+    "username": "Username",
+    "email": "Email address",
+    "password": "Password",
+    "newPassword": "Password (8 characters minimum)",
+    "code": "Confirmation code"
+  },
+  "home": {
+    "title": "Automate your services, effortlessly",
+    "start": "Get started",
+    "step1Title": "Pick your services",
+    "step1Text": "Subscribe to the services you already use.",
+    "step2Title": "Build an AREA",
+    "step2Text": "Link a trigger to one or more reactions, with a condition if needed.",
+    "step3Title": "Let it run",
+    "step3Text": "AREA watches and acts for you. Every run is kept in the history."
+  },
+  "menu": {
+    "title": "Home",
+    "areas": "My AREAs",
+    "areasText": "Review, enable or delete your automations.",
+    "newArea": "New AREA",
+    "newAreaText": "Link a trigger to reactions.",
+    "services": "Services",
+    "servicesText": "Choose the services you are subscribed to.",
+    "history": "History",
+    "historyText": "See what your AREAs did.",
+    "greeting": "Hello, {{name}}"
+  },
+  "server": {
+    "title": "Server",
+    "description": "Address of the AREA server, for example http://192.168.1.10:8080.",
+    "address": "Server address",
+    "save": "Save",
+    "saved": "Address saved."
+  },
+  "login": {
+    "created": "Account created. You can now log in.",
+    "title": "Login",
+    "submit": "Login",
+    "or": "or",
+    "oidc": "Continue with OpenID Connect",
+    "noAccount": "No account yet?",
+    "signup": "Sign up"
+  },
+  "signup": {
+    "title": "Sign up",
+    "submit": "Create my account",
+    "passwordRule": "Use at least 8 characters.",
+    "haveAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "confirm": {
+    "title": "Confirm your account",
+    "description": "Enter the code you received to activate your account.",
+    "submit": "Confirm",
+    "doneTitle": "Account confirmed",
+    "doneDescription": "You can now log in."
+  },
+  "areas": {
+    "title": "My AREAs",
+    "empty": "You have no AREA yet.",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "enable": "Enable",
+    "disable": "Disable",
+    "enableLabel": "Enable {{name}}",
+    "disableLabel": "Disable {{name}}",
+    "deleteLabel": "Delete {{name}}",
+    "deleteTitle": "Delete this AREA?",
+    "deleteText": "\"{{name}}\" will be deleted. This cannot be undone.",
+    "create": "Create an AREA",
+    "run": "Run",
+    "runLabel": "Run {{name}} now",
+    "runStarted": "{{name}} started.",
+    "seeHistory": "See history"
+  },
+  "history": {
+    "title": "History",
+    "empty": "Nothing has run yet.",
+    "status": {
+      "queued": "queued",
+      "running": "running",
+      "succeeded": "succeeded",
+      "failed": "failed"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subscribed": "Subscribed",
+    "subscribe": "Subscribe to {{name}}",
+    "unsubscribe": "Unsubscribe from {{name}}",
+    "subscribeShort": "Subscribe",
+    "unsubscribeShort": "Unsubscribe"
+  },
+  "connections": {
+    "title": "Connections",
+    "intro": "Connect your accounts to the services AREA can use.",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "connectAria": "Connect {{name}}",
+    "disconnectAria": "Disconnect {{name}}",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "disabled": "Unavailable",
+    "account": "Account: {{name}}",
+    "since": "Since {{date}}",
+    "empty": "No service available.",
+    "okMessage": "{{name}} connected.",
+    "failMessage": "Connecting {{name}} failed.",
+    "disconnected": "{{name}} disconnected.",
+    "manage": "Manage connections",
+    "services": "Services",
+    "active": "active",
+    "update": "Update permissions",
+    "updateAria": "Update the permissions of {{name}}",
+    "reconnect": "Reconnect",
+    "needsReconnect": "Reconnect needed",
+    "reason": {
+      "denied": "You refused the access.",
+      "invalid_state": "The request expired, try again.",
+      "provider_error": "The provider returned an error.",
+      "exchange_failed": "The provider did not confirm the connection.",
+      "account_failed": "Could not read your account.",
+      "provider_disabled": "This provider is not available on this server.",
+      "account_already_linked": "This account is already linked to another user.",
+      "unsupported_purpose": "Unsupported request."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "updated": "Username updated.",
+    "logout": "Log out",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteText": "This permanently deletes your account, your AREAs and your subscriptions. It cannot be undone.",
+    "deleteConfirm": "Delete my account"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Go back home"
+  },
+  "builder": {
+    "title": "New AREA",
+    "name": "Name",
+    "service": "Service",
+    "action": "Action",
+    "reactionsTitle": "REActions",
+    "reaction": "REAction",
+    "addReaction": "Add a REAction",
+    "removeNode": "Remove node_{{n}}",
+    "insertIn": "Insert in {{label}}",
+    "chooseValue": "Choose a value",
+    "condition": "Condition",
+    "addCondition": "Add a condition",
+    "valueToTest": "Value to test",
+    "operator": "Operator",
+    "comparedWith": "Compared with",
+    "ifTrue": "If the condition is true",
+    "otherwise": "Otherwise",
+    "save": "Save",
+    "cancel": "Cancel",
+    "needServices": "Connect an account that offers an Action and a REAction in",
+    "needServicesLink": "Connections",
+    "op": {
+      "eq": "equals",
+      "neq": "does not equal",
+      "contains": "contains"
+    },
+    "err": {
+      "name": "Give the AREA a name.",
+      "chooseReaction": "{{node}}: choose a REAction.",
+      "required": "{{node}}: \"{{label}}\" is required.",
+      "undeclared": "{{node}}: {{ref}} is not a value declared before this node.",
+      "condRef": "Condition: choose a value to test.",
+      "condValue": "Condition: fill in the value to compare with.",
+      "atLeastOne": "Add at least one REAction.",
+      "number": "{{node}}: \"{{label}}\" must be a number.",
+      "boolean": "{{node}}: \"{{label}}\" must be true or false."
+    },
+    "optional": "(optional)",
+    "hint": {
+      "array": "comma separated"
+    }
+  }
+}

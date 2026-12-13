@@ -1,0 +1,30 @@
+name: npm audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scan:
+    name: npm audit
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: install dependencies
+        run: npm ci
+        working-directory: back
+      - uses: oke-py/npm-audit-action@v5
+        with:
+          working_directory: back
+          audit_level: moderate
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_labels: vulnerability,test
+          dedupe_issues: true
+          dedupe_comments: true
