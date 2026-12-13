@@ -43,6 +43,7 @@ export const nodeSchema: z.ZodType<Node> = z
         id: z.string().min(1),
         type: z.literal("condition"),
         check: checkSchema,
+        // oxlint-disable-next-line unicorn/no-thenable -- "then" is the if/else branch of a condition node, not a Promise
         then: z.array(nodeSchema),
         else: z.array(nodeSchema)
       })
