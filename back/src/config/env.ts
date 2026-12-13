@@ -36,7 +36,12 @@ const envSchema = z.object({
   GITHUB_CLIENT_SECRET: optionalString,
 
   GOOGLE_CLIENT_ID: optionalString,
-  GOOGLE_CLIENT_SECRET: optionalString
+  GOOGLE_CLIENT_SECRET: optionalString,
+
+  OUTLOOK_CLIENT_ID: optionalString,
+  OUTLOOK_CLIENT_SECRET: optionalString,
+  //who can sign in: common (work, school and personal accounts), organizations, consumers, or a directory (tenant) id. Default common.
+  OUTLOOK_TENANT: optionalString
 });
 
 export const env = envSchema.parse(process.env);

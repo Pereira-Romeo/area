@@ -42,7 +42,7 @@ export function makeContextFactory(oauth: OAuthService) {
         http: { fetch: (url, init) => send(url, init ?? {}) }
       };
 
-    const { provider } = auth;
+    const { provider } = auth; // auth.scopes: checked against what the user granted
     return {
       userId,
       signal,
@@ -52,7 +52,7 @@ export function makeContextFactory(oauth: OAuthService) {
         async fetch(url, init) {
           let token: string;
           try {
-            token = await oauth.getAccessToken(userId, provider);
+            token = await oauth.getAccessToken(userId, provider, auth.scopes);
           } catch (e) {
             throw toConnectorError(e);
           }

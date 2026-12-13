@@ -5,7 +5,8 @@ import { env } from "../config/env.js";
 import { DRIZZLE } from "../db/db.module.js";
 import type { Database } from "../db/db.module.js";
 import { connections, connectionStates } from "../db/schema.js";
-import { ConnectionHasNoTokenError, ConnectionNotFoundError, ProviderDisabledError, ReconnectRequiredError } from "./oauth.errors.js";
+import { ConnectionHasNoTokenError, ConnectionNotFoundError, MissingScopesError, ProviderDisabledError, ReconnectRequiredError } from "./oauth.errors.js";
+import { mergeScopes, missingScopes } from "./scopes.js";
 import { OAuthProviderRegistry } from "./oauth-provider.registry.js";
 import { TokenCipher } from "./token-cipher.js";
 import type { OAuthProvider } from "./providers/oauth-provider.js";
@@ -49,9 +50,13 @@ export class OAuthService {
 
   // ---------- connect flow ----------
 
+  //extraScopes: what the services the user wants active need (the services' auth.scopes), added to the provider's own scopes.
+  //it is the COMPLETE wanted set, not an addition: connecting again with fewer services asks for fewer scopes (that is how a service is
+  //deactivated). Whether the provider then narrows the token or keeps the earlier grants is up to the provider, we store what it answers.
   async startConnection(
     userId: number,
-    providerId: string
+    providerId: string,
+    extraScopes: string[] = []
   ): Promise<{ authorizationUrl: string }> {
     const provider = this.providers.get(providerId);
     if (!provider.enabled)
@@ -84,7 +89,7 @@ export class OAuthService {
       code_challenge_method: "S256"
     };
     //services without scopes: the parameter is left out of the request
-    const scopes = requestedScopes(provider);
+    const scopes = mergeScopes(requestedScopes(provider), extraScopes);
     if (scopes.length > 0) params.scope = scopes.join(" ");
     if (nonce) params.nonce = nonce;
     //last, so a provider can override anything above (ex: a different scope separator)
@@ -201,7 +206,8 @@ export class OAuthService {
         expiresIn === undefined
           ? null
           : new Date(Date.now() + expiresIn * 1000),
-      scopes: tokens.scope ?? requestedScopes(provider).join(" "),
+      //empty when the provider doesn't say: the scopes of a service are then not checked (see missingScopes)
+      scopes: tokens.scope ?? "",
       status: "active" as const,
       lastError: null,
       updatedAt: new Date()
@@ -239,7 +245,12 @@ export class OAuthService {
 
   //for workflows. Returns a token that is valid now, refreshing it first if needed.
   //throws ConnectionNotFoundError, ReconnectRequiredError (permanent), or the network error (transient: safe to retry).
-  async getAccessToken(userId: number, providerId: string): Promise<string> {
+  //requiredScopes: what the calling service needs. Throws MissingScopesError (a ReconnectRequiredError) when the user never granted them.
+  async getAccessToken(
+    userId: number,
+    providerId: string,
+    requiredScopes: string[] = []
+  ): Promise<string> {
     const connection = await this.findConnection(userId, providerId);
     if (!connection) throw new ConnectionNotFoundError(userId, providerId);
     if (connection.status === "needs_reconnect") {
@@ -249,6 +260,9 @@ export class OAuthService {
         connection.lastError ?? "connection was revoked"
       );
     }
+    const missing = missingScopes(connection.scopes, requiredScopes);
+    if (missing.length > 0)
+      throw new MissingScopesError(userId, providerId, missing);
     if (connection.accessToken === null)
       throw new ConnectionHasNoTokenError(userId, providerId);
     if (!isExpired(connection.expiresAt))

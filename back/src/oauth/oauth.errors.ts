@@ -30,3 +30,12 @@ export class ReconnectRequiredError extends Error {
     this.name = "ReconnectRequiredError";
   }
 }
+
+//the connection is fine but the user didn't grant everything a service needs (ex: connected before the service existed).
+//same remedy as a revoked connection: connect again. Extends ReconnectRequiredError so every caller already handles it.
+export class MissingScopesError extends ReconnectRequiredError {
+  constructor(userId: number, provider: string, missing: string[]) {
+    super(userId, provider, `missing permissions: ${missing.join(", ")}`);
+    this.name = "MissingScopesError";
+  }
+}

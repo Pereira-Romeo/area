@@ -3,6 +3,7 @@ import { env } from "../config/env.js";
 import { githubProvider } from "./providers/github.provider.js";
 import type { OAuthProvider } from "./providers/oauth-provider.js";
 import { googleProvider } from "./providers/google.provider.js";
+import { outlookProvider } from "./providers/outlook.provider.js";
 
 //the list of services users can connect. A provider without its credentials in the env is still listed, with enabled = false.
 @Injectable()
@@ -18,6 +19,11 @@ export class OAuthProviderRegistry {
       googleProvider({
         clientId: env.GOOGLE_CLIENT_ID,
         clientSecret: env.GOOGLE_CLIENT_SECRET
+      }),
+      outlookProvider({
+        clientId: env.OUTLOOK_CLIENT_ID,
+        clientSecret: env.OUTLOOK_CLIENT_SECRET,
+        tenant: env.OUTLOOK_TENANT
       })
       //add the next providers here
     ];
