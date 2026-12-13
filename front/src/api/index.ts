@@ -1,5 +1,5 @@
 import { getApiUrl } from "../platform";
-import type { Catalog, Run, User, Workflow, WorkflowDraft } from "../types";
+import type { Catalog, Provider, Run, User, Workflow, WorkflowDraft } from "../types";
 
 export class ApiError extends Error {
   kind: "noServer" | "unreachable" | "http" | "unavailable";
@@ -68,4 +68,17 @@ export async function getMe(): Promise<User | null> {
 export function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
+}
+
+export async function getProviders(): Promise<Provider[]> {
+  return await request("GET", "/oauth/providers");
+}
+
+export async function startOAuth(provider: string): Promise<string> {
+  const data = await request("POST", "/oauth/" + encodeURIComponent(provider) + "/start");
+  return data.authorizationUrl;
+}
+
+export async function disconnectProvider(provider: string) {
+  await request("DELETE", "/oauth/" + encodeURIComponent(provider));
 }

@@ -50,3 +50,18 @@ export type Run = {
 };
 
 export type User = { email: string, };
+
+export type Connection = {
+  accountName: string;
+  status: string;
+  scopes: string;
+  connectedAt: string;
+};
+export type Provider = {
+  id: string;
+  displayName: string;
+  kind: string;
+  enabled: boolean;
+  scopes: string[];
+  connection: Connection | null;
+};
