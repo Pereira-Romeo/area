@@ -26,7 +26,7 @@ Two kinds exist, both use the OAuth 2.0 authorization code flow with PKCE:
 | Kind | When to use it | Account is found by |
 |---|---|---|
 | `oauth2` | the service only gives access tokens (GitHub) | calling the service's API (`fetchAccount`) |
-| `oidc` | the service is OpenID Connect and gives an ID token (Epic Games) | the ID token claims, optionally the userinfo endpoint |
+| `oidc` | the service is OpenID Connect and gives an ID token | the ID token claims, optionally the userinfo endpoint |
 
 A new provider needs **no database migration**: the provider's id is just a string stored in the `connections` table.
 
@@ -147,7 +147,7 @@ const all: OAuthProvider[] = [
 | `displayName` | both | yes | shown to the user |
 | `authorizationEndpoint`, `tokenEndpoint` | both | yes | the service's URLs |
 | `clientId`, `clientSecret` | both | yes | from the env, `""` when missing |
-| `scopes` | both | yes | requested permissions. **Can be empty**: the `scope` parameter is then left out of the request |
+| `scopes` | both | yes | the provider's **basic** scopes, always requested (enough to identify the account, plus what the refresh token needs). **Can be empty**: the `scope` parameter is then left out of the request. The permissions to act on the service belong to the SDK services, see [Scopes: provider and services](#scopes-provider-and-services) |
 | `fetchAccount(accessToken)` | `oauth2` only | yes | returns `{ id, name }` of the connected account |
 | `issuer` | `oidc` | yes | the service's issuer identifier, must be exactly the `iss` claim of its ID tokens |
 | `issuer` | `oauth2` | no | only needed when the service adds an `iss` parameter to the callback. See the notes below |
@@ -183,7 +183,7 @@ Most differences are covered by a field, no code needed:
 Inject `OAuthService` (exported by `OAuthModule`) and use the provider id:
 
 ```ts
-const token = await this.oauth.getAccessToken(userId, "acme"); //always a token valid right now
+const token = await this.oauth.getAccessToken(userId, "acme", ["files.read"]); //always a token valid right now, the scopes list is optional
 const account = await this.oauth.getConnection(userId, "acme"); //{ kind, externalId, displayName }
 ```
 
@@ -193,11 +193,36 @@ const account = await this.oauth.getConnection(userId, "acme"); //{ kind, extern
 |---|---|---|
 | `ConnectionNotFoundError` | the user never connected it | ask the user to connect |
 | `ReconnectRequiredError` | permanent: the service refused the refresh token, or no refresh was possible | pause the workflow, tell the user to reconnect |
+| `MissingScopesError` | a kind of `ReconnectRequiredError`: the user didn't grant a permission the service needs | tell the user to connect again with that service selected |
 | `ConnectionHasNoTokenError` | identity only connection | use `getConnection` instead |
 | `ProviderDisabledError` | credentials removed from the env | fix the configuration |
 | a network error | transient | safe to retry |
 
 In the SDK, the service's `auth` must name the provider id: `auth: { type: "oauth2", provider: "acme", scopes: [...] }`.
+
+
+## Scopes: provider and services
+
+A user connects a provider **once**, but several services can sit on it (`gmail` and `google_calendar` on `google`). So the permissions are split in two:
+
+- the provider's `scopes` are the **basic** ones, always asked (ex: `email`, `offline_access`, `User.Read`);
+- each service lists what it needs in its `auth.scopes` (ex: `gmail.send`, `Mail.Send`). Give each service only its own permissions: users never have to grant what they don't use.
+
+**Checkboxes in the front.** `GET /oauth/providers` lists, for each provider, its `services` with `active: true | false`: the user is connected, the connection is not `needs_reconnect`, and every permission of the service was granted. That is the state of the checkbox. To change it, the front sends the **complete** list of ticked service ids:
+
+```
+POST /oauth/google/start
+{ "services": ["gmail"] }
+```
+
+The server looks the ids up in the catalogue (`400` for an unknown service, or one that belongs to another provider) and asks for `provider scopes + the scopes of the listed services`, nothing else. So:
+- **activate** a service: send the ticked ones plus the new one;
+- **deactivate** one: send the list without it. The user goes through the consent screen again with fewer permissions and the connection stores what the provider answers;
+- without a body only the basic scopes are asked (every service inactive).
+
+**What deactivation really does depends on the provider.** We only store what the provider's answer says was granted, and the run-time check below uses that. Whether the provider narrows the token or keeps the earlier grants is up to it: Google's docs say `include_granted_scopes=true` adds the previous scopes to the new token, which is why the provider doesn't send it, but they don't say what happens without it *(not confirmed)*. GitHub's docs don't say what happens when an app is authorized again with fewer scopes *(not confirmed)*. In any case the user's earlier consent can stay on the provider's side until they remove the app in their account settings, which AREA can't do for them.
+
+At run time `getAccessToken(userId, provider, requiredScopes)` compares `requiredScopes` (the service's `auth.scopes`, passed by the context factory) with what the connection was granted. Anything missing throws `MissingScopesError`, a `ReconnectRequiredError`, so the workflow step fails as `ReauthRequired` and the user must connect again. The comparison ignores case, accepts comma or space separated lists (GitHub uses commas) and Microsoft's `https://graph.microsoft.com/` prefix. If a provider doesn't tell which scopes it granted, nothing is checked and a connected user counts as active.
 
 
 ## What the front receives
@@ -210,6 +235,9 @@ In the SDK, the service's `auth` must name the provider id: `auth: { type: "oaut
     "kind": "oauth2",
     "enabled": true,
     "scopes": ["profile", "files.read"],
+    "services": [
+      { "id": "acme_files", "name": "Acme Files", "description": "...", "scopes": ["files.read"], "active": true }
+    ],
     "connection": {
       "accountName": "octo",
       "status": "active",

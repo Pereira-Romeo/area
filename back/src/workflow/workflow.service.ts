@@ -2,7 +2,7 @@ import { BadRequestException, Inject, Injectable, NotFoundException, Unprocessab
 import { and, desc, eq } from "drizzle-orm";
 import { DRIZZLE, type Database } from "../db/db.module.js";
 import { workflows } from "../db/schema.js";
-import { createWorkflowInputSchema, WorkflowInput, type WorkflowDef } from "./workflowSchema.js";
+import { createWorkflowInputSchema, WorkflowInput } from "./workflowSchema.js";
 import { validate } from "./workflowValidator.js";
 import type { Catalogue } from "../sdk/catalogueSchema.js";
 import { CATALOGUE } from "../catalogue/catalogue.controller.js";

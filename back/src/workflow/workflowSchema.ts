@@ -101,3 +101,62 @@ export type WorkflowDef = WorkflowInput & {
   userId: number;
   enabled: boolean;
 };
+
+// Manual payloads must match the Outputs type: flat record of string | number | boolean.
+export const payloadSchema = z
+  .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+  .openapi("Payload");
+
+export const manualRunPayloadSchema = z
+  .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+  .openapi({
+    description:
+      "Flat record of string, number, or boolean values matching trigger outputs.",
+    example: { title: "Urgent ticket", count: 3, dryRun: false }
+  })
+  .openapi("ManualRunPayload");
+
+export const startRunResponseSchema = z
+  .object({
+    runId: z
+      .string()
+      .uuid()
+      .openapi({ example: "550e8400-e29b-41d4-a716-446655440000" })
+  })
+  .openapi("StartRunResponse");
+
+export const workflowRunSchema = z
+  .object({
+    id: z
+      .string()
+      .uuid()
+      .openapi({ example: "550e8400-e29b-41d4-a716-446655440000" }),
+    workflowId: z.number().int().openapi({ example: 42 }),
+    status: z
+      .enum(["queued", "running", "completed", "failed"])
+      .openapi({ example: "running" }),
+    payload: manualRunPayloadSchema,
+    startedAt: z
+      .string()
+      .datetime()
+      .nullable()
+      .optional()
+      .openapi({ example: "2026-12-13T20:00:00.000Z" }),
+    finishedAt: z
+      .string()
+      .datetime()
+      .nullable()
+      .optional()
+      .openapi({ example: "2026-12-13T20:00:02.000Z" }),
+    error: z.string().nullable().optional().openapi({ example: null })
+  })
+  .openapi("WorkflowRun");
+
+export const runIdParamSchema = z
+  .object({
+    runId: z
+      .string()
+      .uuid()
+      .openapi({ example: "550e8400-e29b-41d4-a716-446655440000" })
+  })
+  .openapi("RunIdParam");

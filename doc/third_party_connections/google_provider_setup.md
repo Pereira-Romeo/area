@@ -1,15 +1,15 @@
 # Setting up the Google provider (Gmail)
 
-How to get the `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` that enable the `google` provider, so workflows can send emails with Gmail.
+How to get the `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` that enable the `google` provider, so workflows can send emails with Gmail (the `gmail` service) and create Google Calendar events (the `google_calendar` service).
 
 Table of contents:
 1. **[Before you start](#before-you-start)**
 2. **[Step by step](#step-by-step)**
     1. **[Create a Google Cloud project](#1-create-a-google-cloud-project)**
-    2. **[Enable the Gmail API](#2-enable-the-gmail-api)**
+    2. **[Enable the Gmail and Calendar APIs](#2-enable-the-gmail-and-calendar-apis)**
     3. **[Configure the consent screen](#3-configure-the-consent-screen)**
     4. **[Add yourself as a test user](#4-add-yourself-as-a-test-user)**
-    5. **[Add the Gmail scope](#5-add-the-gmail-scope)**
+    5. **[Add the Gmail and Calendar scopes](#5-add-the-gmail-and-calendar-scopes)**
     6. **[Create the OAuth client](#6-create-the-oauth-client)**
     7. **[Put the values in the .env](#7-put-the-values-in-the-env)**
     8. **[Try it](#8-try-it)**
@@ -19,7 +19,7 @@ Table of contents:
 6. **[All the links](#all-the-links)**
 
 > [!NOTE]
-> This documentation is written with the main objective of linking to gmail services, but all google services live on the same provider so you can just edit this provider if you add more services like calendar etc...
+> All Google services live on the same provider. The provider only asks for the basic `email` scope: each service (`back/src/connectors/google/`) lists the permissions it needs and they are asked when the front starts the connection with the ticked services, ex: `{ "services": ["gmail"] }` (see [adding a provider](./adding_an_oauth_or_oidc_provider.md#scopes-provider-and-services)). A new Google service therefore needs its API enabled here and its scope added to the consent screen, nothing else on the provider.
 
 
 ## Before you start
@@ -32,7 +32,7 @@ Table of contents:
   ```
 
   It must match **exactly** what the backend sends, character for character.
-- The provider is written in `back/src/oauth/providers/google.provider.ts`. It requests the scopes `openid`, `email` and `https://www.googleapis.com/auth/gmail.send`.
+- The provider is written in `back/src/oauth/providers/google.provider.ts`. By itself it requests `openid` and `email`. The `gmail` service adds `https://www.googleapis.com/auth/gmail.send` (send email), the `google_calendar` service adds `https://www.googleapis.com/auth/calendar.events` (create events). A user can use one without granting the other.
 
 
 ## Step by step
@@ -43,11 +43,13 @@ Open **[Create a project](https://console.cloud.google.com/projectcreate)**, giv
 
 Google's guide: [Create a Cloud project](https://developers.google.com/workspace/guides/create-project).
 
-### 2. Enable the Gmail API
+### 2. Enable the Gmail and Calendar APIs
 
 Open **[Enable Gmail API](https://console.cloud.google.com/apis/enableflow;apiid=gmail.googleapis.com)** and click **Enable**. (The same thing through the menu: **APIs & Services > Library > Google Workspace > Gmail API > Enable**.)
 
-Without this step, the OAuth login works but every email fails (see [Troubleshooting](#troubleshooting)).
+Do the same for the **[Google Calendar API](https://console.cloud.google.com/apis/enableflow;apiid=calendar-json.googleapis.com)** *(link built from the API's name, not checked)*: **APIs & Services > Library > Google Calendar API > Enable**.
+
+Without this step, the OAuth login works but every email or event fails (see [Troubleshooting](#troubleshooting)).
 
 Google's guide: [Enable Google Workspace APIs](https://developers.google.com/workspace/guides/enable-apis).
 
@@ -69,13 +71,13 @@ While the app is in **Testing** status, only listed accounts can connect.
 1. Open **[Audience](https://console.developers.google.com/auth/audience)**.
 2. Under **Test users**, click **Add users**, enter the Google account(s) that will connect Gmail (yours, your teammates', the demo account), and **Save**.
 
-### 5. Add the Gmail scope
+### 5. Add the Gmail and Calendar scopes
 
 1. Open **[Data Access](https://console.developers.google.com/auth/scopes)**.
-2. Click **Add or Remove Scopes**, find `https://www.googleapis.com/auth/gmail.send` ("Send email on your behalf") and tick it. Paste the scope into the filter or the *manually add scopes* box if it is not in the list. `openid` and `email` are already covered by the basic ones.
+2. Click **Add or Remove Scopes**, find `https://www.googleapis.com/auth/gmail.send` ("Send email on your behalf") and `https://www.googleapis.com/auth/calendar.events` ("View and edit events on all your calendars") and tick both. Paste the scope into the filter or the *manually add scopes* box if it is not in the list. `openid` and `email` are already covered by the basic ones.
 3. **Save**.
 
-`gmail.send` is a **sensitive** scope in Google's classification. See [Limits](#limits-you-will-run-into).
+`gmail.send` is a **sensitive** scope in Google's classification. `calendar.events` is probably sensitive too *(not checked in Google's scope list)*. See [Limits](#limits-you-will-run-into).
 
 ### 6. Create the OAuth client
 
@@ -89,9 +91,9 @@ While the app is in **Testing** status, only listed accounts can connect.
 
    Add one URI per environment (local, deployed...). Do **not** add *Authorized JavaScript origins*: they are for browser-only apps.
 4. Click **Create**.
-5. Open the client's details and copy the **Client ID** and the **Client secret**. Google shows the secret on the client's details page *(not confirmed in Google's docs: copy it right away and keep it private, like a password)*.
+5. Open the client's details and copy the **Client ID** and the **Client secret**. Google shows the secret on the client's details page.
 
-Google allows `http://` redirect URIs for `localhost`, and requires `https://` for every other address *(not confirmed in Google's docs)*.
+Google allows `http://` redirect URIs for `localhost`, and requires `https://` for every other address.
 
 Google's guide: [Create access credentials](https://developers.google.com/workspace/guides/create-credentials).
 
@@ -107,8 +109,8 @@ GOOGLE_CLIENT_SECRET=<the client secret>
 ### 8. Try it
 
 1. `GET /oauth/providers` (with a user's token): `google` must be listed with `"enabled": true`.
-2. `POST /oauth/google/start` returns `{ "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth?..." }`. Open it in a browser.
-3. Sign in with a **test user**. Google shows a warning that the app isn't verified, because it is in Testing: continue (usually through *Advanced*) *(not confirmed in Google's docs)*. Accept the permission to send email.
+2. `POST /oauth/google/start` with the body `{ "services": ["gmail", "google_calendar"] }` returns `{ "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth?..." }`. Open it in a browser.
+3. Sign in with a **test user**. Google shows a warning that the app isn't verified, because it is in Testing: continue (usually through *Advanced*). Accept the permissions to send email and manage calendar events.
 4. The browser lands on `OAUTH_RESULT_REDIRECT_URL?provider=google&status=ok`. `GET /oauth/providers` now shows the connection with the account's email as its name.
 
 If the browser lands on `status=error`, read the backend log: `docker compose logs back | grep -iE "oauth"`. See [adding_a_provider.md](./adding_a_provider.md#debugging).
@@ -148,15 +150,17 @@ Sending is also limited by the **Gmail account itself**, not by the API: Google 
 | Redirect with `reason=exchange_failed` | The log has Google's reason. `invalid_client` / `unauthorized_client`: wrong id or secret, or `.env` not reloaded ([step 7](#7-put-the-values-in-the-env)). `unexpected "iss"...` or a JWT claim error: the issuer in `google.provider.ts` (`https://accounts.google.com`). Google's docs say its ID tokens use either that or `accounts.google.com` |
 | Connected, but `needs_reconnect` a week later | The 7 day limit of the Testing status. Reconnect, or publish the app |
 | No refresh token | The provider sends `access_type=offline` and `prompt=consent` to get one. If it still fails, remove the app at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and connect again |
-| Sending fails with `403`, "Gmail API has not been used in project..." | The Gmail API isn't enabled in the project ([step 2](#2-enable-the-gmail-api)) |
-| Sending fails with `401` or "insufficient permission" | The user unticked the Gmail permission on the consent screen: they must reconnect and accept it |
+| Sending fails with `403`, "Gmail API has not been used in project..." | The Gmail API isn't enabled in the project ([step 2](#2-enable-the-gmail-and-calendar-apis)) |
+| Sending fails with `401` or "insufficient permission" | The user unticked a permission on the consent screen: they must reconnect and accept it |
+| Run fails as `ReauthRequired`, "missing permissions: ...calendar.events" | The user connected without the `google_calendar` service ticked. Connect again with it in `services` (and the other ticked services too: the list is the complete wanted set) |
+| Calendar fails with `403`, "Google Calendar API has not been used in project..." | The Calendar API isn't enabled in the project ([step 2](#2-enable-the-gmail-and-calendar-apis)) |
 
 
 ## All the links
 
 Console:
 - [Create a project](https://console.cloud.google.com/projectcreate)
-- [Enable Gmail API](https://console.cloud.google.com/apis/enableflow;apiid=gmail.googleapis.com)
+- [Enable Gmail API](https://console.cloud.google.com/apis/enableflow;apiid=gmail.googleapis.com), [Enable Google Calendar API](https://console.cloud.google.com/apis/enableflow;apiid=calendar-json.googleapis.com)
 - [Branding](https://console.developers.google.com/auth/branding), [Audience](https://console.developers.google.com/auth/audience), [Data Access](https://console.developers.google.com/auth/scopes), [Clients](https://console.developers.google.com/auth/clients)
 - [Third-party access to your Google account](https://myaccount.google.com/permissions) (to remove the app and consent again)
 
