@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { env } from "../config/env.js";
 import { githubProvider } from "./providers/github.provider.js";
 import type { OAuthProvider } from "./providers/oauth-provider.js";
+import { googleProvider } from "./providers/google.provider.js";
 
 //the list of services users can connect. A provider without its credentials in the env is still listed, with enabled = false.
 @Injectable()
@@ -13,6 +14,10 @@ export class OAuthProviderRegistry {
       githubProvider({
         clientId: env.GITHUB_CLIENT_ID,
         clientSecret: env.GITHUB_CLIENT_SECRET
+      }),
+      googleProvider({
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET
       })
       //add the next providers here
     ];
