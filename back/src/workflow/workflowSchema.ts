@@ -196,14 +196,9 @@ export const listUserRunsQuerySchema = z
       .max(200)
       .optional()
       .openapi({ description: "Max runs to return (default 50)", example: 50 }),
-    offset: z.coerce
-      .number()
-      .int()
-      .min(0)
-      .optional()
-      .openapi({
-        description: "Number of runs to skip (default 0)",
-        example: 0
-      })
+    offset: z.coerce.number().int().min(0).optional().openapi({
+      description: "Number of runs to skip (default 0)",
+      example: 0
+    })
   })
   .openapi("ListUserRuns");

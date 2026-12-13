@@ -5,7 +5,7 @@ import { Outputs } from "../sdk/types.js";
 import { ConnectorError, Permanent, RateLimited } from "../sdk/errors.js";
 import { Node } from "./workflowSchema.js";
 
-type Scope = Record<string, Outputs>;
+export type Scope = Record<string, Outputs>;
 
 const WHOLE = /^\{\{\s*([\w.]+)\s*\}\}$/;
 const PART = /\{\{\s*([\w.]+)\s*\}\}/g;
@@ -30,7 +30,7 @@ export function resolve(value: unknown, scope: Scope): unknown {
   return value;
 }
 
-function evaluate(check: Check, scope: Scope): boolean {
+export function evaluate(check: Check, scope: Scope): boolean {
   const left = String(lookup(check.ref, scope));
   const right = String(resolve(check.value, scope));
   switch (check.op) {
@@ -125,14 +125,15 @@ export class WorkflowExecutor {
 }
 
 const sleep = (ms: number, signal: AbortSignal) =>
-  new Promise<void>((res, rej) => {
-    const t = setTimeout(res, ms);
-    signal.addEventListener(
-      "abort",
-      () => {
-        clearTimeout(t);
-        rej(signal.reason);
-      },
-      { once: true }
-    );
+  new Promise<void>((resolve, reject) => {
+    if (signal.aborted) return reject(signal.reason);
+    const onAbort = () => {
+      clearTimeout(t);
+      reject(signal.reason);
+    };
+    const t = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
   });
