@@ -321,6 +321,26 @@ export class OAuthService {
       throw new NotFoundException(`No ${providerId} connection`);
   }
 
+  async markNeedsReconnect(
+    userId: number,
+    providerId: string,
+    reason: string
+  ): Promise<void> {
+    await this.db
+      .update(connections)
+      .set({
+        status: "needs_reconnect",
+        lastError: reason,
+        updatedAt: new Date()
+      })
+      .where(
+        and(
+          eq(connections.userId, userId),
+          eq(connections.provider, providerId)
+        )
+      );
+  }
+
   // ---------- internals ----------
 
   //the row is locked (SELECT ... FOR UPDATE) while refreshing: when several callers (or several backend instances) need a new token
