@@ -1,4 +1,5 @@
-import { boolean, integer, snakeCase, timestamp, varchar, text, unique } from "drizzle-orm/pg-core";
+import { boolean, integer, snakeCase, timestamp, varchar, text, unique, jsonb, pgTable, serial, uuid  } from "drizzle-orm/pg-core";
+import type { Node, WorkflowDef } from '../workflow/workflowSchema.js'
 
 //on changing schema, don't forget to generate, in area/back/ run:
 //npx drizzle-kit generate
@@ -68,3 +69,36 @@ export const connectionStates = snakeCase.table("connection_states", {
   nonce: text(), //OIDC only: must come back inside the ID token, proves the token was issued for this attempt
   expiresAt: timestamp({ withTimezone: true }).notNull()
 });
+
+export const workflows = snakeCase.table('workflows', {
+  id: serial('id').primaryKey(),
+  userId: integer()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  name: text('name').notNull(),
+  enabled: boolean('enabled').notNull().default(false),
+  trigger: jsonb('trigger').$type<WorkflowDef['trigger']>().notNull(),
+  nodes: jsonb('nodes').$type<Node[]>().notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
+
+export const workflowRuns = snakeCase.table(
+  'workflow_runs',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    workflowId: integer('workflow_id')
+      .notNull()
+      .references(() => workflows.id, { onDelete: 'cascade' }),
+    eventId: text('event_id').notNull(),
+    status: text('status', { enum: ['queued', 'running', 'succeeded', 'failed'] }).notNull(),
+    error: text('error'),
+    steps: jsonb('steps').$type<Record<string, unknown>>(), // final scope snapshot
+    startedAt: timestamp('started_at'),
+    finishedAt: timestamp('finished_at'),
+  },
+  (t) => [unique('workflow_runs_workflow_event_uq').on(t.workflowId, t.eventId)], // dedupe
+);
+
+export type WorkflowRow = typeof workflows.$inferSelect;
+export type WorkflowRunRow = typeof workflowRuns.$inferSelect;
