@@ -1,9 +1,9 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Param, ParseIntPipe, ParseUUIDPipe, Post } from "@nestjs/common";
+import { BadRequestException, Body, Controller, DefaultValuePipe, Get, HttpCode, Param, ParseIntPipe, ParseUUIDPipe, Post, Query } from "@nestjs/common";
 import { z } from "zod";
 import { WorkflowRunnerService } from "./workflowRunner.service.js";
 import { type AuthenticatedUser, CurrentUser } from "../auth/current-user.decorator.js";
 import { registry } from "../openapi.js";
-import { manualRunPayloadSchema, payloadSchema, runIdParamSchema, startRunResponseSchema, workflowIdParamSchema, workflowRunSchema } from "./workflowSchema.js";
+import { listUserRunsQuerySchema, manualRunPayloadSchema, payloadSchema, runIdParamSchema, startRunResponseSchema, userRunSummarySchema, workflowIdParamSchema, workflowRunSchema } from "./workflowSchema.js";
 
 @Controller()
 export class RunsController {
@@ -23,6 +23,19 @@ export class RunsController {
       });
     const runId = await this.runner.startManualRun(user.id, id, parsed.data);
     return { runId };
+  }
+
+  @Get("runs")
+  listAll(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query("limit", new DefaultValuePipe(50), ParseIntPipe) limit: number,
+    @Query("offset", new DefaultValuePipe(0), ParseIntPipe) offset: number
+  ) {
+    return this.runner.listUserRuns(
+      user.id,
+      Math.min(Math.max(limit, 1), 100),
+      Math.max(offset, 0)
+    );
   }
 
   @Get("workflows/:id/runs")
@@ -67,6 +80,30 @@ registry.registerPath({
     },
     401: { description: "Unauthorized" },
     404: { description: "Workflow not found" }
+  }
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/runs",
+  tags: ["Runs"],
+  summary: "List recent runs across all workflows for the current user",
+  description:
+    "Returns lightweight run summaries ordered by startedAt descending (nulls last). Excludes step execution details.",
+  request: {
+    query: listUserRunsQuerySchema
+  },
+  responses: {
+    200: {
+      description: "Paginated list of user workflow run summaries",
+      content: {
+        "application/json": {
+          schema: z.array(userRunSummarySchema)
+        }
+      }
+    },
+    400: { description: "Invalid query parameters (limit or offset)" },
+    401: { description: "Unauthorized" }
   }
 });
 

@@ -161,3 +161,49 @@ export const runIdParamSchema = z
       .openapi({ example: "550e8400-e29b-41d4-a716-446655440000" })
   })
   .openapi("RunIdParam");
+
+export const userRunSummarySchema = z
+  .object({
+    id: z
+      .string()
+      .uuid()
+      .openapi({ example: "550e8400-e29b-41d4-a716-446655440000" }),
+    workflowId: z.number().int().openapi({ example: 42 }),
+    workflowName: z.string().openapi({ example: "Issue to Slack alert" }),
+    status: z
+      .enum(["queued", "running", "completed", "failed"])
+      .openapi({ example: "completed" }),
+    error: z.string().nullable().openapi({ example: null }),
+    startedAt: z
+      .string()
+      .datetime()
+      .nullable()
+      .openapi({ example: "2026-12-13T20:00:00.000Z" }),
+    finishedAt: z
+      .string()
+      .datetime()
+      .nullable()
+      .openapi({ example: "2026-12-13T20:00:02.000Z" })
+  })
+  .openapi("UserRunSummary");
+
+export const listUserRunsQuerySchema = z
+  .object({
+    limit: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(200)
+      .optional()
+      .openapi({ description: "Max runs to return (default 50)", example: 50 }),
+    offset: z.coerce
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .openapi({
+        description: "Number of runs to skip (default 0)",
+        example: 0
+      })
+  })
+  .openapi("ListUserRuns");
