@@ -1,0 +1,56 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d2c3e10a-9627-4136-9f5d-04b2aed0bc7f",
+  "prevIds": [
+    "99529569-aa11-416b-9a0e-1891ab65014d"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workflows"
+      ],
+      "writes": [
+        "s|fk|public.workflows.workflows_user_id_users_id_fkey",
+        "n|fk|public.workflows.workflows_user_id_users_id_fkey",
+        "e|fk|public.workflows.workflows_user_id_users_id_fkey",
+        "n|con|public.workflows.workflows_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workflows",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.workflows.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workflows",
+        "name": "workflows_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

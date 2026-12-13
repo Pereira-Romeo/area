@@ -7,6 +7,15 @@ import { users } from "../db/schema.js";
 export class UsersService {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
+  async findById(id: number) {
+    const [user] = await this.db
+      .select()
+      .from(users)
+      .where(eq(users.id, id))
+      .limit(1);
+    return user ?? null;
+  }
+
   async findByEmail(email: string) {
     const [user] = await this.db
       .select()

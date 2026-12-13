@@ -19,7 +19,8 @@ registry.registerComponent("securitySchemes", "bearerAuth", {
 export function buildOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: "3.1.0",
-    info: { title: "AREA API", version: "0.0.1" }
+    info: { title: "AREA API", version: "0.0.1" },
+    security: [{ bearerAuth: [] }]
   });
 }
 
