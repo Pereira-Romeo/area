@@ -3,11 +3,49 @@ import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import ReactionList from "../components/ReactionList";
+import type { DraftNode } from "../components/ReactionList";
+import { createWorkflow, getCatalog, getProviders } from "../api";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
-import type { ReactionNode, Service, WorkflowDraft } from "../types";
+import type { CheckOp, Param, Provider, ReactionNode, Service, WorkflowDraft, WorkflowNode } from "../types";
 
-const operators = ["equals", "not_equals", "contains", "greater", "less", "exists"];
+const operators: CheckOp[] = ["eq", "neq", "contains"];
+
+function isTemplate(text: string) {
+  return /\{\{[^}]*\}\}/.test(text);
+}
+
+function convertParam(param: Param, text: string): unknown {
+  const value = text.trim();
+  if (value === "")
+    return undefined;
+  if (isTemplate(value) && param.type !== "array")
+    return text;
+  if (param.type === "number" || param.type === "integer")
+    return Number(value);
+  if (param.type === "boolean")
+    return value === "true";
+  if (param.type === "array")
+    return value.split(",").map((item) => item.trim()).filter((item) => item !== "");
+  return text;
+}
+
+function convertParams(params: Param[], texts: Record<string, string>) {
+  const result: Record<string, unknown> = {};
+  for (const param of params) {
+    const value = convertParam(param, texts[param.key] || "");
+    if (value !== undefined)
+      result[param.key] = value;
+  }
+  return result;
+}
+
+function isUsable(service: Service, providers: Provider[]) {
+  if (service.auth.type === "none")
+    return true;
+  const provider = providers.find((p) => p.id === (service.auth as { provider: string }).provider);
+  return !!provider && provider.services.some((s) => s.id === service.id && s.active);
+}
 
 export default function Builder() {
   const { t } = useTranslation();
@@ -19,13 +57,14 @@ export default function Builder() {
   const [name, setName] = useState("");
   const [actionService, setActionService] = useState("");
   const [actionId, setActionId] = useState("");
-  const [mainNodes, setMainNodes] = useState<ReactionNode[]>([]);
+  const [actionParams, setActionParams] = useState<Record<string, string>>({});
+  const [mainNodes, setMainNodes] = useState<DraftNode[]>([]);
   const [useCondition, setUseCondition] = useState(false);
   const [condRef, setCondRef] = useState("");
-  const [condOp, setCondOp] = useState("equals");
+  const [condOp, setCondOp] = useState<CheckOp>("eq");
   const [condValue, setCondValue] = useState("");
-  const [thenNodes, setThenNodes] = useState<ReactionNode[]>([]);
-  const [elseNodes, setElseNodes] = useState<ReactionNode[]>([]);
+  const [thenNodes, setThenNodes] = useState<DraftNode[]>([]);
+  const [elseNodes, setElseNodes] = useState<DraftNode[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
 
   usePageTitle(t("builder.title"));
@@ -33,7 +72,14 @@ export default function Builder() {
   useEffect(() => {
     async function load() {
       try {
-        console.log("Get catalog, get subscribed)");
+        const [catalog, providers] = await Promise.all([getCatalog(), getProviders()]);
+        const usable = catalog.services.filter((s) => isUsable(s, providers));
+        setServices(usable);
+        const first = usable.find((s) => s.actions.length > 0);
+        if (first) {
+          setActionService(first.id);
+          setActionId(first.actions[0].id);
+        }
       } catch (err) {
         setLoadError(errorText(err, t));
       }
@@ -46,10 +92,16 @@ export default function Builder() {
   const servicesWithReactions = services.filter((s) => s.reactions.length > 0);
   const canBuild = servicesWithActions.length > 0 && servicesWithReactions.length > 0;
   const currentService = services.find((s) => s.id === actionService);
+  const currentAction = currentService ? currentService.actions.find((a) => a.id === actionId) : undefined;
   const thenStart = mainNodes.length + 1;
   const elseStart = mainNodes.length + thenNodes.length + 1;
 
-  function addNodeRefs(refs: string[], node: ReactionNode, number: number) {
+  function findReaction(node: DraftNode) {
+    const service = services.find((s) => s.id === node.service);
+    return service ? service.reactions.find((r) => r.id === node.reaction) : undefined;
+  }
+
+  function addNodeRefs(refs: string[], node: DraftNode, number: number) {
     const service = services.find((s) => s.id === node.service);
     const reaction = service ? service.reactions.find((r) => r.id === node.reaction) : undefined;
     if (reaction) {
@@ -62,9 +114,8 @@ export default function Builder() {
   function getRefs(list: string, index: number) {
     const refs: string[] = [];
 
-    const action = currentService ? currentService.actions.find((a) => a.id === actionId) : undefined;
-    if (action) {
-      for (const key of action.keys) {
+    if (currentAction) {
+      for (const key of currentAction.keys) {
         refs.push("trigger." + key);
       }
     }
@@ -91,6 +142,7 @@ export default function Builder() {
     if (service) {
       setActionService(service.id);
       setActionId(service.actions[0].id);
+      setActionParams({});
     }
   }
 
@@ -99,7 +151,17 @@ export default function Builder() {
     setCondRef("");
   }
 
-  function checkNodes(list: string, nodes: ReactionNode[], start: number, found: string[]) {
+  function checkText(label: string, param: Param, text: string, found: string[]) {
+    const value = text.trim();
+    if (value === "" || isTemplate(value))
+      return;
+    if ((param.type === "number" || param.type === "integer") && Number.isNaN(Number(value)))
+      found.push(t("builder.err.number", { node: label, label: param.label }));
+    if (param.type === "boolean" && value !== "true" && value !== "false")
+      found.push(t("builder.err.boolean", { node: label, label: param.label }));
+  }
+
+  function checkNodes(list: string, nodes: DraftNode[], start: number, found: string[]) {
     nodes.forEach((node, index) => {
       const label = "node_" + (start + index);
       const service = services.find((s) => s.id === node.service);
@@ -111,9 +173,10 @@ export default function Builder() {
       const allowed = getRefs(list, index);
       for (const param of reaction.params) {
         const text = node.params[param.key] || "";
-        if (text.trim() === "") {
+        if (param.required && text.trim() === "") {
           found.push(t("builder.err.required", { node: label, label: param.label }));
         }
+        checkText(label, param, text, found);
         const used = text.match(/\{\{[^}]*\}\}/g) || [];
         for (const item of used) {
           const ref = item.replace("{{", "").replace("}}", "").trim();
@@ -130,12 +193,20 @@ export default function Builder() {
     if (name.trim() === "") {
       found.push(t("builder.err.name"));
     }
+    if (currentAction) {
+      for (const param of currentAction.params) {
+        const text = actionParams[param.key] || "";
+        if (param.required && text.trim() === "")
+          found.push(t("builder.err.required", { node: t("builder.action"), label: param.label }));
+        checkText(t("builder.action"), param, text, found);
+      }
+    }
     checkNodes("main", mainNodes, 1, found);
     if (useCondition) {
       if (!getRefs("main", mainNodes.length).includes(condRef)) {
         found.push(t("builder.err.condRef"));
       }
-      if (condOp !== "exists" && condValue.trim() === "") {
+      if (condValue.trim() === "") {
         found.push(t("builder.err.condValue"));
       }
       checkNodes("then", thenNodes, thenStart, found);
@@ -156,18 +227,35 @@ export default function Builder() {
       return;
     }
 
-    const draft: WorkflowDraft = {
-      name: name,
-      action: { service: actionService, action: actionId },
-      nodes: mainNodes,
-      condition: null,
-    };
+    const toNode = (node: DraftNode, number: number): ReactionNode => ({
+      id: "node_" + number,
+      type: "reaction",
+      service: node.service,
+      reaction: node.reaction,
+      params: convertParams(findReaction(node)?.params || [], node.params),
+    });
+    const nodes: WorkflowNode[] = mainNodes.map((node, i) => toNode(node, i + 1));
     if (useCondition) {
-      draft.condition = { ref: condRef, op: condOp, value: condValue, then: thenNodes, else: elseNodes };
+      nodes.push({
+        id: "condition_1",
+        type: "condition",
+        check: { ref: condRef, op: condOp, value: condValue },
+        then: thenNodes.map((node, i) => toNode(node, thenStart + i)),
+        else: elseNodes.map((node, i) => toNode(node, elseStart + i)),
+      });
     }
+    const draft: WorkflowDraft = {
+      name: name.trim(),
+      trigger: {
+        service: actionService,
+        action: actionId,
+        params: convertParams(currentAction?.params || [], actionParams),
+      },
+      nodes,
+    };
 
     try {
-      console.log("Creating workflow: ", draft);
+      await createWorkflow(draft);
       navigate("/app/areas");
     } catch (err) {
       setErrors([errorText(err, t)]);
@@ -189,7 +277,7 @@ export default function Builder() {
       )}
       {!loading && !loadError && !canBuild && (
         <p>
-          {t("builder.needServices")} <Link to="/app/services">{t("builder.needServicesLink")}</Link>.
+          {t("builder.needServices")} <Link to="/connections">{t("builder.needServicesLink")}</Link>.
         </p>
       )}
 
@@ -219,7 +307,14 @@ export default function Builder() {
               </div>
               <div className="field">
                 <label htmlFor="action-id">{t("builder.action")}</label>
-                <select id="action-id" value={actionId} onChange={(e) => setActionId(e.target.value)}>
+                <select
+                  id="action-id"
+                  value={actionId}
+                  onChange={(e) => {
+                    setActionId(e.target.value);
+                    setActionParams({});
+                  }}
+                >
                   {currentService &&
                     currentService.actions.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -229,6 +324,19 @@ export default function Builder() {
                 </select>
               </div>
             </div>
+            {currentAction &&
+              currentAction.params.map((param) => (
+                <div key={param.key} className="field">
+                  <label htmlFor={"action-" + param.key}>
+                    {param.required ? param.label : param.label + " " + t("builder.optional")}
+                  </label>
+                  <input
+                    id={"action-" + param.key}
+                    value={actionParams[param.key] || ""}
+                    onChange={(e) => setActionParams({ ...actionParams, [param.key]: e.target.value })}
+                  />
+                </div>
+              ))}
           </fieldset>
 
           <ReactionList
@@ -266,7 +374,7 @@ export default function Builder() {
                 </div>
                 <div className="field">
                   <label htmlFor="cond-op">{t("builder.operator")}</label>
-                  <select id="cond-op" value={condOp} onChange={(e) => setCondOp(e.target.value)}>
+                  <select id="cond-op" value={condOp} onChange={(e) => setCondOp(e.target.value as CheckOp)}>
                     {operators.map((op) => (
                       <option key={op} value={op}>
                         {t("builder.op." + op)}
@@ -274,12 +382,10 @@ export default function Builder() {
                     ))}
                   </select>
                 </div>
-                {condOp !== "exists" && (
-                  <div className="field">
-                    <label htmlFor="cond-value">{t("builder.comparedWith")}</label>
-                    <input id="cond-value" value={condValue} onChange={(e) => setCondValue(e.target.value)} />
-                  </div>
-                )}
+                <div className="field">
+                  <label htmlFor="cond-value">{t("builder.comparedWith")}</label>
+                  <input id="cond-value" value={condValue} onChange={(e) => setCondValue(e.target.value)} />
+                </div>
               </div>
             )}
           </fieldset>

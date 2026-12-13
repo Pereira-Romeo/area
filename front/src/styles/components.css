@@ -360,3 +360,24 @@ dd {
 .dialog .actions {
   margin-top: 1.25rem;
 }
+
+.services-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.services-pick legend {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+.services-pick label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.services-pick .badge {
+  margin-left: auto;
+}
