@@ -1,6 +1,6 @@
-import type { ActionDef, ReactionDef, ServiceDef } from './types.js';
-import { z } from 'zod';
-import { FormattedValidationIssue, formatZodIssues, serviceDefSchema } from './registrySchema.js';
+import type { ActionDef, ReactionDef, ServiceDef } from "./types.js";
+import { z } from "zod";
+import { FormattedValidationIssue, formatZodIssues, serviceDefSchema } from "./registrySchema.js";
 
 export class RegistryError extends Error {
   readonly issues: FormattedValidationIssue[];
@@ -18,17 +18,24 @@ export class Registry {
     for (const [i, s] of services.entries()) {
       const currissues = this.check(s);
       if (currissues.length === 0) {
-        if (this.services.has(s.id)) issues.push({ code: `custom`, message: `duplicate service id: ${s.id}`, path: `services.${i}` });
+        if (this.services.has(s.id))
+          issues.push({
+            code: `custom`,
+            message: `duplicate service id: ${s.id}`,
+            path: `services.${i}`
+          });
         this.services.set(s.id, s);
-      } else
-        issues.push(...currissues);
+      } else issues.push(...currissues);
     }
-    if (issues.length !== 0)
-      throw new RegistryError(issues);
+    if (issues.length !== 0) throw new RegistryError(issues);
   }
 
-  list(): ServiceDef[] { return [...this.services.values()]; }
-  getService(id: string): ServiceDef | undefined { return this.services.get(id); }
+  list(): ServiceDef[] {
+    return [...this.services.values()];
+  }
+  getService(id: string): ServiceDef | undefined {
+    return this.services.get(id);
+  }
   getAction(serviceId: string, id: string): ActionDef | undefined {
     return this.services.get(serviceId)?.actions.find((a) => a.id === id);
   }
@@ -38,11 +45,10 @@ export class Registry {
 
   private check(s: ServiceDef): FormattedValidationIssue[] {
     try {
-      serviceDefSchema.parse(s)
+      serviceDefSchema.parse(s);
     } catch (e) {
-      if (e instanceof z.ZodError)
-        return formatZodIssues(e, s.id);
+      if (e instanceof z.ZodError) return formatZodIssues(e, s.id);
     }
     return [];
-  };
+  }
 }
