@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger, NotFoundException, OnApplicationShutdown } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { DRIZZLE, type Database } from "../db/db.module.js";
 import { workflowRuns, workflows } from "../db/schema.js";
 import { WorkflowsService } from "./workflow.service.js";
@@ -74,7 +74,10 @@ export class WorkflowRunnerService implements OnApplicationShutdown {
         runId,
         controller.signal
       );
-      await this.finish(runId, { status: "succeeded", steps: scope });
+      await this.finish(runId, {
+        status: "succeeded",
+        steps: Object.entries(scope).map(([id, outputs]) => ({ id, outputs })) // execution order, trigger first
+      });
     } catch (e) {
       const err = e as Error;
       await this.finish(runId, {
@@ -107,6 +110,26 @@ export class WorkflowRunnerService implements OnApplicationShutdown {
       .where(and(eq(workflowRuns.id, runId), eq(workflows.userId, userId)));
     if (!row) throw new NotFoundException(`Run ${runId} not found`);
     return row.run;
+  }
+
+  async listUserRuns(userId: number, limit = 50, offset = 0) {
+    return this.db
+      .select({
+        id: workflowRuns.id,
+        workflowId: workflowRuns.workflowId,
+        workflowName: workflows.name,
+        status: workflowRuns.status,
+        error: workflowRuns.error,
+        startedAt: workflowRuns.startedAt,
+        finishedAt: workflowRuns.finishedAt
+        // `steps` is left out on purpose: it can be large, so the list stays light
+      })
+      .from(workflowRuns)
+      .innerJoin(workflows, eq(workflows.id, workflowRuns.workflowId))
+      .where(eq(workflows.userId, userId))
+      .orderBy(sql`${workflowRuns.startedAt} desc nulls last`)
+      .limit(limit)
+      .offset(offset);
   }
 
   async listRuns(userId: number, workflowId: number) {
