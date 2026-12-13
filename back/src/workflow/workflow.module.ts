@@ -6,8 +6,6 @@ import { CatalogueModule } from "../catalogue/catalogue.module.js";
 @Module({
   imports: [CatalogueModule],
   controllers: [WorkflowsController],
-  providers: [
-    WorkflowsService,
-  ],
+  providers: [WorkflowsService]
 })
-export class WorkflowsModule { }
+export class WorkflowsModule {}

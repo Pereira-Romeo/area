@@ -1,12 +1,12 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Req } from '@nestjs/common';
-import { WorkflowsService } from './workflow.service.js';
-import { CurrentUser } from '../auth/current-user.decorator.js';
-import type { AuthenticatedUser } from '../auth/current-user.decorator.js';
-import { createWorkflowInputSchema, setWorkflowEnabledInputSchema, updateWorkflowInputSchema, workflowDefSchema, workflowIdParamSchema, WorkflowInput, type WorkflowDef } from './workflowSchema.js';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Req } from "@nestjs/common";
+import { WorkflowsService } from "./workflow.service.js";
+import { CurrentUser } from "../auth/current-user.decorator.js";
+import type { AuthenticatedUser } from "../auth/current-user.decorator.js";
+import { createWorkflowInputSchema, setWorkflowEnabledInputSchema, updateWorkflowInputSchema, workflowDefSchema, workflowIdParamSchema, WorkflowInput, type WorkflowDef } from "./workflowSchema.js";
 import { z } from "zod";
-import { registry } from '../openapi.js';
+import { registry } from "../openapi.js";
 
-@Controller('workflows')
+@Controller("workflows")
 export class WorkflowsController {
   constructor(private readonly workflows: WorkflowsService) {}
 
@@ -20,24 +20,38 @@ export class WorkflowsController {
     return this.workflows.list(user.id);
   }
 
-  @Get(':id')
-  get(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseIntPipe) id: number) {
+  @Get(":id")
+  get(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param("id", ParseIntPipe) id: number
+  ) {
     return this.workflows.get(user.id, id);
   }
 
-  @Put(':id')
-  update(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseIntPipe) id: number, @Body() body: unknown) {
+  @Put(":id")
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param("id", ParseIntPipe) id: number,
+    @Body() body: unknown
+  ) {
     return this.workflows.update(user.id, id, body);
   }
 
-  @Patch(':id/enabled')
-  setEnabled(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseIntPipe) id: number, @Body('enabled') enabled: boolean) {
+  @Patch(":id/enabled")
+  setEnabled(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param("id", ParseIntPipe) id: number,
+    @Body("enabled") enabled: boolean
+  ) {
     return this.workflows.setEnabled(user.id, id, enabled);
   }
 
-  @Delete(':id')
+  @Delete(":id")
   @HttpCode(204)
-  remove(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseIntPipe) id: number) {
+  remove(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param("id", ParseIntPipe) id: number
+  ) {
     return this.workflows.remove(user.id, id);
   }
 }
@@ -50,17 +64,20 @@ registry.registerPath({
   request: {
     body: {
       required: true,
-      content: { "application/json": { schema: createWorkflowInputSchema } },
-    },
+      content: { "application/json": { schema: createWorkflowInputSchema } }
+    }
   },
   responses: {
     201: {
       description: "Workflow created",
-      content: { "application/json": { schema: workflowDefSchema } },
+      content: { "application/json": { schema: workflowDefSchema } }
     },
-    400: { description: "Invalid workflow payload or unknown service/action/reaction reference" },
-    401: { description: "Unauthorized" },
-  },
+    400: {
+      description:
+        "Invalid workflow payload or unknown service/action/reaction reference"
+    },
+    401: { description: "Unauthorized" }
+  }
 });
 
 registry.registerPath({
@@ -71,10 +88,10 @@ registry.registerPath({
   responses: {
     200: {
       description: "Array of workflows owned by the current user",
-      content: { "application/json": { schema: z.array(workflowDefSchema) } },
+      content: { "application/json": { schema: z.array(workflowDefSchema) } }
     },
-    401: { description: "Unauthorized" },
-  },
+    401: { description: "Unauthorized" }
+  }
 });
 
 registry.registerPath({
@@ -86,12 +103,12 @@ registry.registerPath({
   responses: {
     200: {
       description: "Workflow details",
-      content: { "application/json": { schema: workflowDefSchema } },
+      content: { "application/json": { schema: workflowDefSchema } }
     },
     400: { description: "Invalid ID (non-integer)" },
     401: { description: "Unauthorized" },
-    404: { description: "Workflow not found" },
-  },
+    404: { description: "Workflow not found" }
+  }
 });
 
 registry.registerPath({
@@ -103,18 +120,18 @@ registry.registerPath({
     params: workflowIdParamSchema,
     body: {
       required: true,
-      content: { "application/json": { schema: updateWorkflowInputSchema } },
-    },
+      content: { "application/json": { schema: updateWorkflowInputSchema } }
+    }
   },
   responses: {
     200: {
       description: "Updated workflow",
-      content: { "application/json": { schema: workflowDefSchema } },
+      content: { "application/json": { schema: workflowDefSchema } }
     },
     400: { description: "Invalid ID or invalid workflow payload" },
     401: { description: "Unauthorized" },
-    404: { description: "Workflow not found" },
-  },
+    404: { description: "Workflow not found" }
+  }
 });
 
 registry.registerPath({
@@ -126,18 +143,18 @@ registry.registerPath({
     params: workflowIdParamSchema,
     body: {
       required: true,
-      content: { "application/json": { schema: setWorkflowEnabledInputSchema } },
-    },
+      content: { "application/json": { schema: setWorkflowEnabledInputSchema } }
+    }
   },
   responses: {
     200: {
       description: "Updated workflow state",
-      content: { "application/json": { schema: workflowDefSchema } },
+      content: { "application/json": { schema: workflowDefSchema } }
     },
     400: { description: "Invalid ID or invalid boolean body" },
     401: { description: "Unauthorized" },
-    404: { description: "Workflow not found" },
-  },
+    404: { description: "Workflow not found" }
+  }
 });
 
 registry.registerPath({
@@ -150,6 +167,6 @@ registry.registerPath({
     204: { description: "Workflow deleted (no content)" },
     400: { description: "Invalid ID (non-integer)" },
     401: { description: "Unauthorized" },
-    404: { description: "Workflow not found" },
-  },
+    404: { description: "Workflow not found" }
+  }
 });
