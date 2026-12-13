@@ -14,11 +14,17 @@ export default function Connections() {
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
   usePageTitle(t("connections.title"));
 
   async function load() {
     try {
-      setProviders(await getProviders());
+      const list = await getProviders();
+      setProviders(list);
+      const ticked: Record<string, string[]> = {};
+      for (const provider of list)
+        ticked[provider.id] = provider.services.filter((s) => s.active).map((s) => s.id);
+      setSelected(ticked);
     } catch (err) {
       setError(errorText(err, t));
     }
@@ -37,8 +43,11 @@ export default function Connections() {
     const name = providers.find((p) => p.id === provider)?.displayName || provider;
     if (status === "ok")
       setMessage(t("connections.okMessage", { name }));
-    else
-      setError(t("connections.failMessage", { name }));
+    else {
+      const reason = params.get("reason");
+      const detail = reason ? t("connections.reason." + reason, { defaultValue: reason }) : "";
+      setError(t("connections.failMessage", { name }) + (detail ? " " + detail : ""));
+    }
     setParams({}, { replace: true });
   }, [params, providers.length]);
 
@@ -47,11 +56,22 @@ export default function Connections() {
     setError("");
     setBusy(provider.id);
     try {
-      window.location.href = await startOAuth(provider.id);
+      window.location.href = await startOAuth(provider.id, selected[provider.id] || []);
     } catch (err) {
       setError(errorText(err, t));
       setBusy("");
     }
+  }
+
+  function toggleService(provider: Provider, serviceId: string, checked: boolean) {
+    const current = selected[provider.id] || [];
+    const next = checked ? [...current, serviceId] : current.filter((id) => id !== serviceId);
+    setSelected({ ...selected, [provider.id]: next });
+  }
+
+  function selectionChanged(provider: Provider) {
+    const current = selected[provider.id] || [];
+    return provider.services.some((s) => s.active !== current.includes(s.id));
   }
 
   async function handleDisconnect(provider: Provider) {
@@ -83,11 +103,13 @@ export default function Connections() {
       <div className="grid">
         {providers.map((provider) => {
           const connection = provider.connection;
+          const needsReconnect = connection?.status === "needs_reconnect";
           return (
             <div key={provider.id} className="card card-stack">
               <div className="card-head">
                 <h2>{provider.displayName}</h2>
-                {connection && <span className="badge badge-solid">{t("connections.connected")}</span>}
+                {connection && !needsReconnect && <span className="badge badge-solid">{t("connections.connected")}</span>}
+                {needsReconnect && <span className="badge">{t("connections.needsReconnect")}</span>}
               </div>
               <p className="muted">
                 {!provider.enabled && t("connections.disabled")}
@@ -102,15 +124,44 @@ export default function Connections() {
                   </>
                 )}
               </p>
+              {provider.services.length > 0 && (
+                <fieldset className="services-pick">
+                  <legend>{t("connections.services")}</legend>
+                  {provider.services.map((service) => (
+                    <label key={service.id} title={service.description}>
+                      <input
+                        type="checkbox"
+                        disabled={!provider.enabled || busy === provider.id}
+                        checked={(selected[provider.id] || []).includes(service.id)}
+                        onChange={(e) => toggleService(provider, service.id, e.target.checked)}
+                      />{" "}
+                      {service.name}
+                      {service.active && <span className="badge">{t("connections.active")}</span>}
+                    </label>
+                  ))}
+                </fieldset>
+              )}
               {connection ? (
-                <button
-                  className="btn"
-                  disabled={busy === provider.id}
-                  aria-label={t("connections.disconnectAria", { name: provider.displayName })}
-                  onClick={() => handleDisconnect(provider)}
-                >
-                  {t("connections.disconnect")}
-                </button>
+                <div className="row actions">
+                  {(needsReconnect || selectionChanged(provider)) && (
+                    <button
+                      className="btn btn-primary"
+                      disabled={!provider.enabled || busy === provider.id}
+                      aria-label={t("connections.updateAria", { name: provider.displayName })}
+                      onClick={() => handleConnect(provider)}
+                    >
+                      {needsReconnect ? t("connections.reconnect") : t("connections.update")}
+                    </button>
+                  )}
+                  <button
+                    className="btn"
+                    disabled={busy === provider.id}
+                    aria-label={t("connections.disconnectAria", { name: provider.displayName })}
+                    onClick={() => handleDisconnect(provider)}
+                  >
+                    {t("connections.disconnect")}
+                  </button>
+                </div>
               ) : (
                 <button
                   className="btn btn-primary"

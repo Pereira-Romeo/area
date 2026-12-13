@@ -99,15 +99,20 @@
     "deleteLabel": "Supprimer {{name}}",
     "deleteTitle": "Supprimer cette AREA ?",
     "deleteText": "« {{name}} » sera supprimée. Cette action est définitive.",
-    "create": "Créer une AREA"
+    "create": "Créer une AREA",
+    "run": "Lancer",
+    "runLabel": "Lancer {{name}} maintenant",
+    "runStarted": "{{name}} lancée.",
+    "seeHistory": "Voir l'historique"
   },
   "history": {
     "title": "Historique",
     "empty": "Rien ne s'est encore exécuté.",
     "status": {
-      "success": "réussi",
-      "failed": "échoué",
-      "skipped": "ignoré"
+      "queued": "en attente",
+      "running": "en cours",
+      "succeeded": "réussi",
+      "failed": "échoué"
     }
   },
   "services": {
@@ -134,7 +139,23 @@
     "okMessage": "{{name}} connecté.",
     "failMessage": "La connexion à {{name}} a échoué.",
     "disconnected": "{{name}} déconnecté.",
-    "manage": "Gérer les connexions"
+    "manage": "Gérer les connexions",
+    "services": "Services",
+    "active": "actif",
+    "update": "Mettre à jour les permissions",
+    "updateAria": "Mettre à jour les permissions de {{name}}",
+    "reconnect": "Reconnecter",
+    "needsReconnect": "À reconnecter",
+    "reason": {
+      "denied": "Vous avez refusé l'accès.",
+      "invalid_state": "La demande a expiré, réessayez.",
+      "provider_error": "Le fournisseur a renvoyé une erreur.",
+      "exchange_failed": "Le fournisseur n'a pas confirmé la connexion.",
+      "account_failed": "Impossible de lire votre compte.",
+      "provider_disabled": "Ce fournisseur n'est pas disponible sur ce serveur.",
+      "account_already_linked": "Ce compte est déjà lié à un autre utilisateur.",
+      "unsupported_purpose": "Demande non prise en charge."
+    }
   },
   "account": {
     "title": "Mon compte",
@@ -170,15 +191,12 @@
     "otherwise": "Sinon",
     "save": "Enregistrer",
     "cancel": "Annuler",
-    "needServices": "Abonnez-vous à un service avec une Action et à un service avec une Réaction dans",
-    "needServicesLink": "Services",
+    "needServices": "Connectez un compte qui propose une Action et une Réaction dans",
+    "needServicesLink": "Connexions",
     "op": {
-      "equals": "est égal à",
-      "not_equals": "est différent de",
-      "contains": "contient",
-      "greater": "est supérieur à",
-      "less": "est inférieur à",
-      "exists": "existe"
+      "eq": "est égal à",
+      "neq": "est différent de",
+      "contains": "contient"
     },
     "err": {
       "name": "Donnez un nom à l'AREA.",
@@ -187,7 +205,13 @@
       "undeclared": "{{node}} : {{ref}} n'est pas une valeur déclarée avant ce nœud.",
       "condRef": "Condition : choisissez une valeur à tester.",
       "condValue": "Condition : renseignez la valeur de comparaison.",
-      "atLeastOne": "Ajoutez au moins une réaction."
+      "atLeastOne": "Ajoutez au moins une réaction.",
+      "number": "{{node}} : « {{label}} » doit être un nombre.",
+      "boolean": "{{node}} : « {{label}} » doit valoir true ou false."
+    },
+    "optional": "(facultatif)",
+    "hint": {
+      "array": "séparés par des virgules"
     }
   }
 }

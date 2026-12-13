@@ -99,15 +99,20 @@
     "deleteLabel": "Delete {{name}}",
     "deleteTitle": "Delete this AREA?",
     "deleteText": "\"{{name}}\" will be deleted. This cannot be undone.",
-    "create": "Create an AREA"
+    "create": "Create an AREA",
+    "run": "Run",
+    "runLabel": "Run {{name}} now",
+    "runStarted": "{{name}} started.",
+    "seeHistory": "See history"
   },
   "history": {
     "title": "History",
     "empty": "Nothing has run yet.",
     "status": {
-      "success": "success",
-      "failed": "failed",
-      "skipped": "skipped"
+      "queued": "queued",
+      "running": "running",
+      "succeeded": "succeeded",
+      "failed": "failed"
     }
   },
   "services": {
@@ -134,7 +139,23 @@
     "okMessage": "{{name}} connected.",
     "failMessage": "Connecting {{name}} failed.",
     "disconnected": "{{name}} disconnected.",
-    "manage": "Manage connections"
+    "manage": "Manage connections",
+    "services": "Services",
+    "active": "active",
+    "update": "Update permissions",
+    "updateAria": "Update the permissions of {{name}}",
+    "reconnect": "Reconnect",
+    "needsReconnect": "Reconnect needed",
+    "reason": {
+      "denied": "You refused the access.",
+      "invalid_state": "The request expired, try again.",
+      "provider_error": "The provider returned an error.",
+      "exchange_failed": "The provider did not confirm the connection.",
+      "account_failed": "Could not read your account.",
+      "provider_disabled": "This provider is not available on this server.",
+      "account_already_linked": "This account is already linked to another user.",
+      "unsupported_purpose": "Unsupported request."
+    }
   },
   "account": {
     "title": "My account",
@@ -170,15 +191,12 @@
     "otherwise": "Otherwise",
     "save": "Save",
     "cancel": "Cancel",
-    "needServices": "Subscribe to a service with an Action and a service with a REAction in",
-    "needServicesLink": "Services",
+    "needServices": "Connect an account that offers an Action and a REAction in",
+    "needServicesLink": "Connections",
     "op": {
-      "equals": "equals",
-      "not_equals": "does not equal",
-      "contains": "contains",
-      "greater": "is greater than",
-      "less": "is less than",
-      "exists": "exists"
+      "eq": "equals",
+      "neq": "does not equal",
+      "contains": "contains"
     },
     "err": {
       "name": "Give the AREA a name.",
@@ -187,7 +205,13 @@
       "undeclared": "{{node}}: {{ref}} is not a value declared before this node.",
       "condRef": "Condition: choose a value to test.",
       "condValue": "Condition: fill in the value to compare with.",
-      "atLeastOne": "Add at least one REAction."
+      "atLeastOne": "Add at least one REAction.",
+      "number": "{{node}}: \"{{label}}\" must be a number.",
+      "boolean": "{{node}}: \"{{label}}\" must be true or false."
+    },
+    "optional": "(optional)",
+    "hint": {
+      "array": "comma separated"
     }
   }
 }

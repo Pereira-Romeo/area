@@ -1,14 +1,16 @@
 import { useTranslation } from "react-i18next";
-import type { ReactionNode, Service } from "../types";
+import type { Param, Service } from "../types";
+
+export type DraftNode = { service: string; reaction: string; params: Record<string, string> };
 
 type Props = {
   title: string;
   listName: string;
-  nodes: ReactionNode[];
+  nodes: DraftNode[];
   services: Service[];
   firstNumber: number;
   getRefs: (index: number) => string[];
-  onChange: (nodes: ReactionNode[]) => void;
+  onChange: (nodes: DraftNode[]) => void;
 };
 
 export default function ReactionList(props: Props) {
@@ -45,6 +47,18 @@ export default function ReactionList(props: Props) {
     const newNodes = [...nodes];
     newNodes[index] = { ...nodes[index], params: { ...nodes[index].params, [key]: value } };
     onChange(newNodes);
+  }
+
+  function paramLabel(param: Param) {
+    return param.required ? param.label : param.label + " " + t("builder.optional");
+  }
+
+  function placeholder(param: Param) {
+    if (param.type === "array")
+      return t("builder.hint.array");
+    if (param.type === "boolean")
+      return "true / false";
+    return undefined;
   }
 
   return (
@@ -97,10 +111,12 @@ export default function ReactionList(props: Props) {
                 return (
                   <div key={param.key} className="row">
                     <div className="field">
-                      <label htmlFor={id + "-" + param.key}>{param.label}</label>
+                      <label htmlFor={id + "-" + param.key}>{paramLabel(param)}</label>
                       <input
                         id={id + "-" + param.key}
                         value={text}
+                        inputMode={param.type === "number" || param.type === "integer" ? "decimal" : undefined}
+                        placeholder={placeholder(param)}
                         onChange={(e) => changeParam(index, param.key, e.target.value)}
                       />
                     </div>
