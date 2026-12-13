@@ -1,5 +1,5 @@
 import { getApiUrl } from "../platform";
-import type { Catalog, Provider, Run, User, Workflow, WorkflowDraft } from "../types";
+import type { Catalog, Param, ParamType, Provider, Run, Service, User, Workflow, WorkflowDraft } from "../types";
 
 export class ApiError extends Error {
   kind: "noServer" | "unreachable" | "http" | "unavailable";
@@ -74,11 +74,103 @@ export async function getProviders(): Promise<Provider[]> {
   return await request("GET", "/oauth/providers");
 }
 
-export async function startOAuth(provider: string): Promise<string> {
-  const data = await request("POST", "/oauth/" + encodeURIComponent(provider) + "/start");
+/** services: the COMPLETE list of service ids wanted active on this provider (the ticked boxes). */
+export async function startOAuth(provider: string, services: string[]): Promise<string> {
+  const data = await request("POST", "/oauth/" + encodeURIComponent(provider) + "/start", { services });
   return data.authorizationUrl;
 }
 
 export async function disconnectProvider(provider: string) {
   await request("DELETE", "/oauth/" + encodeURIComponent(provider));
+}
+
+// ---- catalogue ----
+
+type JsonSchema = {
+  type?: string;
+  description?: string;
+  properties?: Record<string, JsonSchema>;
+  required?: string[];
+};
+type CatalogueItem = {
+  id: string;
+  name: string;
+  params: JsonSchema;
+  outputs: Record<string, unknown>;
+};
+type CatalogueService = Omit<Service, "actions" | "reactions"> & {
+  actions: CatalogueItem[];
+  reactions: CatalogueItem[];
+};
+
+function toParams(schema: JsonSchema): Param[] {
+  const required = schema.required || [];
+  return Object.entries(schema.properties || {}).map(([key, prop]) => ({
+    key,
+    label: prop.description || key,
+    type: (prop.type || "string") as ParamType,
+    required: required.includes(key),
+  }));
+}
+
+function toItem(item: CatalogueItem) {
+  return {
+    id: item.id,
+    label: item.name,
+    params: toParams(item.params),
+    keys: Object.keys(item.outputs || {}),
+  };
+}
+
+export async function getCatalog(): Promise<Catalog> {
+  const data: { services: CatalogueService[] } = await request("GET", "/catalogue");
+  return {
+    services: data.services.map((s) => ({
+      ...s,
+      actions: s.actions.map(toItem),
+      reactions: s.reactions.map(toItem),
+    })),
+  };
+}
+
+// ---- workflows ----
+
+export async function getWorkflows(): Promise<Workflow[]> {
+  return await request("GET", "/workflows");
+}
+
+export async function getWorkflow(id: number): Promise<Workflow> {
+  return await request("GET", "/workflows/" + id);
+}
+
+export async function createWorkflow(draft: WorkflowDraft): Promise<Workflow> {
+  return await request("POST", "/workflows", draft);
+}
+
+export async function updateWorkflow(id: number, draft: WorkflowDraft): Promise<Workflow> {
+  return await request("PUT", "/workflows/" + id, draft);
+}
+
+export async function setWorkflowEnabled(id: number, enabled: boolean): Promise<Workflow> {
+  return await request("PATCH", "/workflows/" + id + "/enabled", { enabled });
+}
+
+export async function deleteWorkflow(id: number) {
+  await request("DELETE", "/workflows/" + id);
+}
+
+// ---- runs ----
+
+/** payload: flat record matching the trigger's outputs. Returns the new run id. */
+export async function runWorkflow(id: number, payload: Record<string, string | number | boolean> = {}): Promise<string> {
+  const data = await request("POST", "/workflows/" + id + "/run", payload);
+  return data.runId;
+}
+
+export async function getRuns(workflowId: number): Promise<Run[]> {
+  return await request("GET", "/workflows/" + workflowId + "/runs");
+}
+
+export async function getRun(runId: string): Promise<Run> {
+  return await request("GET", "/runs/" + encodeURIComponent(runId));
 }
