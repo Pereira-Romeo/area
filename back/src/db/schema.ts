@@ -1,4 +1,4 @@
-import { boolean, integer, snakeCase, timestamp, varchar, text, unique, jsonb, pgTable, serial, uuid } from "drizzle-orm/pg-core";
+import { boolean, integer, snakeCase, timestamp, varchar, text, unique, jsonb, serial, uuid } from "drizzle-orm/pg-core";
 import type { Node, WorkflowDef } from "../workflow/workflowSchema.js";
 
 //on changing schema, don't forget to generate, in area/back/ run:

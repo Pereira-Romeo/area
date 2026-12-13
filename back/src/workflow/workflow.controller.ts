@@ -1,8 +1,8 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Put } from "@nestjs/common";
 import { WorkflowsService } from "./workflow.service.js";
 import { CurrentUser } from "../auth/current-user.decorator.js";
 import type { AuthenticatedUser } from "../auth/current-user.decorator.js";
-import { createWorkflowInputSchema, setWorkflowEnabledInputSchema, updateWorkflowInputSchema, workflowDefSchema, workflowIdParamSchema, WorkflowInput, type WorkflowDef } from "./workflowSchema.js";
+import { createWorkflowInputSchema, setWorkflowEnabledInputSchema, updateWorkflowInputSchema, workflowDefSchema, workflowIdParamSchema } from "./workflowSchema.js";
 import { z } from "zod";
 import { registry } from "../openapi.js";
 
