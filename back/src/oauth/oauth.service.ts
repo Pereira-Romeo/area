@@ -18,6 +18,13 @@ const STATE_LIFETIME_MS = 10 * 60 * 1000;
 //refresh a bit before the real expiry so a token isn't handed out just before it dies
 const EXPIRY_MARGIN_MS = 60 * 1000;
 
+//provider errors meaning it will never accept this refresh token again (revoked, expired...). invalid_grant is the standard one,
+//github answers bad_refresh_token.
+const PERMANENT_REFRESH_ERRORS = new Set([
+  "invalid_grant",
+  "bad_refresh_token"
+]);
+
 export type CallbackResult =
   { status: "ok" } | { status: "error"; reason: string };
 
@@ -375,14 +382,14 @@ export class OAuthService {
           provider.extraTokenParams
         );
       } catch (error) {
-        //invalid_grant = the provider will never accept this refresh token again (revoked, expired...): permanent.
+        //the errors in PERMANENT_REFRESH_ERRORS: the provider will never accept this refresh token again: permanent.
         //anything else (network, provider down) is transient: keep the connection active and let the caller retry.
         if (
           error instanceof client.ResponseBodyError &&
-          error.error === "invalid_grant"
+          PERMANENT_REFRESH_ERRORS.has(error.error)
         ) {
           return markReconnect(
-            "the provider refused the refresh token (invalid_grant)"
+            `the provider refused the refresh token (${error.error})`
           );
         }
         throw error;

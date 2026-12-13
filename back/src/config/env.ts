@@ -33,7 +33,10 @@ const envSchema = z.object({
   //--------------- Providers ------------------------------------//
   //a provider is only enabled when both of its values are set
   GITHUB_CLIENT_ID: optionalString,
-  GITHUB_CLIENT_SECRET: optionalString
+  GITHUB_CLIENT_SECRET: optionalString,
+
+  GOOGLE_CLIENT_ID: optionalString,
+  GOOGLE_CLIENT_SECRET: optionalString
 });
 
 export const env = envSchema.parse(process.env);
