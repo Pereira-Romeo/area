@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { getRuns, getWorkflows } from "../api";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
 import type { Run } from "../types";
 
 export default function History() {
-  const { t, i18n } = useTranslation();
+  const {t, i18n} = useTranslation();
   const [runs, setRuns] = useState<Run[]>([]);
+  const [names, setNames] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   usePageTitle(t("history.title"));
@@ -14,8 +16,12 @@ export default function History() {
   useEffect(() => {
     async function load() {
       try {
-        console.log("searching for run history");
-        setRuns([]);
+        const workflows = await getWorkflows();
+        const lists = await Promise.all(workflows.map((w) => getRuns(w.id)));
+        const all = lists.flat();
+        all.sort((a, b) => (b.startedAt || "").localeCompare(a.startedAt || ""));
+        setNames(Object.fromEntries(workflows.map((w) => [w.id, w.name])));
+        setRuns(all);
       } catch (err) {
         setError(errorText(err, t));
       }
@@ -35,28 +41,34 @@ export default function History() {
       </div>
       {loading && <p role="status">{t("common.loading")}</p>}
       {error && (
-        <p role="alert" className="alert">
-          {error}
-        </p>
+        <p role="alert" className="alert">{error}</p>
       )}
       {!loading && !error && runs.length === 0 && <p className="muted">{t("history.empty")}</p>}
       <div className="list">
-        {runs.map((run) => (
-          <details key={run.id} className="card">
-            <summary>
-              <strong>{run.workflowName}</strong>
-              <time dateTime={run.at}>{new Date(run.at).toLocaleString(i18n.resolvedLanguage)}</time>
-              <span className={run.status === "success" ? "badge badge-solid" : "badge"}>{status(run.status)}</span>
-            </summary>
-            <ol>
-              {run.steps.map((step) => (
-                <li key={step.node}>
-                  {step.node} : {status(step.status)} – {step.message}
-                </li>
-              ))}
-            </ol>
-          </details>
-        ))}
+        {runs.map((run) => {
+          const steps = Object.entries(run.steps || {});
+          return (
+            <details key={run.id} className="card">
+              <summary>
+                <strong>{names[run.workflowId] || "#" + run.workflowId}</strong>
+                {run.startedAt && (
+                  <time dateTime={run.startedAt}>{new Date(run.startedAt).toLocaleString(i18n.resolvedLanguage)}</time>
+                )}
+                <span className={run.status === "succeeded" ? "badge badge-solid" : "badge"}>{status(run.status)}</span>
+              </summary>
+              {run.error && (
+                <p role="alert" className="alert">{run.error}</p>
+              )}
+              {steps.length > 0 && (
+                <ol>
+                  {steps.map(([node, outputs]) => (
+                    <li key={node}>{node} : <code>{JSON.stringify(outputs)}</code></li>
+                  ))}
+                </ol>
+              )}
+            </details>
+          );
+        })}
       </div>
     </>
   );

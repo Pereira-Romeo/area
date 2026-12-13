@@ -82,7 +82,6 @@ export default function Account() {
           </div>
           <button className="btn btn-primary">{t("common.save")}</button>
         </form>
-        <p><Link to="/connections">{t("connections.manage")}</Link></p>
         <div className="row actions footer">
           <button className="btn" onClick={handleLogout}>
             {t("account.logout")}
@@ -90,6 +89,9 @@ export default function Account() {
           <button className="btn btn-danger" onClick={() => setConfirming(true)}>
             {t("account.delete")}
           </button>
+          <Link className="btn btn-primary" to="/connections" style={{ marginLeft: "auto" }}>
+            {t("connections.manage")}
+          </Link>
         </div>
       </div>
       {confirming && (
