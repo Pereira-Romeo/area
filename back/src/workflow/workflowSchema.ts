@@ -53,9 +53,9 @@ export const workflowTriggerSchema = z.object({
 }).openapi("Trigger");
 
 export const createWorkflowInputSchema = z.object({
-    name: z.string().min(1),
-    trigger: workflowTriggerSchema,
-    nodes: z.array(nodeSchema),
+  name: z.string().min(1),
+  trigger: workflowTriggerSchema,
+  nodes: z.array(nodeSchema),
 }).openapi("CreateWorkflow");
 
 export type WorkflowInput = z.infer<typeof createWorkflowInputSchema>;
@@ -69,14 +69,14 @@ export const workflowDefSchema = z.object({
 }).openapi("Workflow");
 
 export const updateWorkflowInputSchema = z.object({
-    enabled: z.boolean().openapi({ example: true }),
-    trigger: workflowTriggerSchema,
-    nodes: z.array(nodeSchema),
-  }).openapi("UpdateWorkflow");
+  name: z.string().min(1),
+  trigger: workflowTriggerSchema,
+  nodes: z.array(nodeSchema),
+}).openapi("UpdateWorkflow");
 
 export const setWorkflowEnabledInputSchema = z.object({
-    enabled: z.boolean().openapi({ example: false }),
-  }).openapi("SetWorkflowEnabled")
+  enabled: z.boolean().openapi({ example: false }),
+}).openapi("SetWorkflowEnabled")
 
 export const workflowIdParamSchema = z.object({
   id: z.coerce.number().int().openapi({ example: 1 }),
