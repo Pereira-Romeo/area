@@ -28,6 +28,7 @@
     "unknown": "Une erreur est survenue."
   },
   "fields": {
+    "name": "Nom",
     "username": "Nom d'utilisateur",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
@@ -64,6 +65,7 @@
     "saved": "Adresse enregistrée."
   },
   "login": {
+    "created": "Compte créé. Vous pouvez maintenant vous connecter.",
     "title": "Connexion",
     "submit": "Se connecter",
     "or": "ou",
@@ -74,6 +76,7 @@
   "signup": {
     "title": "Inscription",
     "submit": "Créer mon compte",
+    "passwordRule": "Utilisez au moins 8 caractères.",
     "haveAccount": "Déjà un compte ?",
     "login": "Se connecter"
   },
@@ -114,6 +117,24 @@
     "unsubscribe": "Se désabonner de {{name}}",
     "subscribeShort": "S'abonner",
     "unsubscribeShort": "Se désabonner"
+  },
+  "connections": {
+    "title": "Connexions",
+    "intro": "Connectez vos comptes aux services utilisables par AREA.",
+    "connect": "Connecter",
+    "disconnect": "Déconnecter",
+    "connectAria": "Connecter {{name}}",
+    "disconnectAria": "Déconnecter {{name}}",
+    "connected": "Connecté",
+    "notConnected": "Non connecté",
+    "disabled": "Indisponible",
+    "account": "Compte : {{name}}",
+    "since": "Depuis le {{date}}",
+    "empty": "Aucun service disponible.",
+    "okMessage": "{{name}} connecté.",
+    "failMessage": "La connexion à {{name}} a échoué.",
+    "disconnected": "{{name}} déconnecté.",
+    "manage": "Gérer les connexions"
   },
   "account": {
     "title": "Mon compte",

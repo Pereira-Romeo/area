@@ -28,6 +28,7 @@
     "unknown": "Something went wrong."
   },
   "fields": {
+    "name": "Name",
     "username": "Username",
     "email": "Email address",
     "password": "Password",
@@ -64,6 +65,7 @@
     "saved": "Address saved."
   },
   "login": {
+    "created": "Account created. You can now log in.",
     "title": "Login",
     "submit": "Login",
     "or": "or",
@@ -74,6 +76,7 @@
   "signup": {
     "title": "Sign up",
     "submit": "Create my account",
+    "passwordRule": "Use at least 8 characters.",
     "haveAccount": "Already have an account?",
     "login": "Login"
   },
@@ -114,6 +117,24 @@
     "unsubscribe": "Unsubscribe from {{name}}",
     "subscribeShort": "Subscribe",
     "unsubscribeShort": "Unsubscribe"
+  },
+  "connections": {
+    "title": "Connections",
+    "intro": "Connect your accounts to the services AREA can use.",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "connectAria": "Connect {{name}}",
+    "disconnectAria": "Disconnect {{name}}",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "disabled": "Unavailable",
+    "account": "Account: {{name}}",
+    "since": "Since {{date}}",
+    "empty": "No service available.",
+    "okMessage": "{{name}} connected.",
+    "failMessage": "Connecting {{name}} failed.",
+    "disconnected": "{{name}} disconnected.",
+    "manage": "Manage connections"
   },
   "account": {
     "title": "My account",
