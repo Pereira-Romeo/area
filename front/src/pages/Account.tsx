@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {logout} from "../api";
 import { useAuth } from "../auth";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -82,6 +82,7 @@ export default function Account() {
           </div>
           <button className="btn btn-primary">{t("common.save")}</button>
         </form>
+        <p><Link to="/connections">{t("connections.manage")}</Link></p>
         <div className="row actions footer">
           <button className="btn" onClick={handleLogout}>
             {t("account.logout")}
