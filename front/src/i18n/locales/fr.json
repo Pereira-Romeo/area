@@ -1,0 +1,193 @@
+{
+  "common": {
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "save": "Enregistrer"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "areas": "Mes AREA",
+    "newArea": "Nouvelle AREA",
+    "services": "Services",
+    "history": "Historique",
+    "account": "Mon compte",
+    "server": "Serveur",
+    "login": "Connexion",
+    "signup": "Inscription"
+  },
+  "errors": {
+    "noServer": "Indiquez d'abord l'adresse du serveur.",
+    "unreachable": "Serveur injoignable. Vérifiez l'adresse et votre connexion.",
+    "http": "La requête a échoué (code {{status}}).",
+    "oidc": "OpenID Connect n'est pas encore disponible.",
+    "unknown": "Une erreur est survenue."
+  },
+  "fields": {
+    "name": "Nom",
+    "username": "Nom d'utilisateur",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "newPassword": "Mot de passe (8 caractères minimum)",
+    "code": "Code de confirmation"
+  },
+  "home": {
+    "title": "Automatisez vos services, sans effort",
+    "start": "Commencer",
+    "step1Title": "Choisissez vos services",
+    "step1Text": "Abonnez-vous aux services que vous utilisez déjà.",
+    "step2Title": "Composez une AREA",
+    "step2Text": "Reliez un déclencheur à une ou plusieurs réactions, avec une condition si besoin.",
+    "step3Title": "Laissez-la tourner",
+    "step3Text": "AREA surveille et agit pour vous. Retrouvez chaque exécution dans l'historique."
+  },
+  "menu": {
+    "title": "Accueil",
+    "areas": "Mes AREA",
+    "areasText": "Consultez, activez ou supprimez vos automatisations.",
+    "newArea": "Nouvelle AREA",
+    "newAreaText": "Reliez un déclencheur à des réactions.",
+    "services": "Services",
+    "servicesText": "Choisissez les services auxquels vous êtes abonné.",
+    "history": "Historique",
+    "historyText": "Voyez ce que vos AREA ont fait.",
+    "greeting": "Bonjour, {{name}}"
+  },
+  "server": {
+    "title": "Serveur",
+    "description": "Adresse du serveur AREA, par exemple http://192.168.1.10:8080.",
+    "address": "Adresse du serveur",
+    "save": "Enregistrer",
+    "saved": "Adresse enregistrée."
+  },
+  "login": {
+    "created": "Compte créé. Vous pouvez maintenant vous connecter.",
+    "title": "Connexion",
+    "submit": "Se connecter",
+    "or": "ou",
+    "oidc": "Continuer avec OpenID Connect",
+    "noAccount": "Pas encore de compte ?",
+    "signup": "Créer un compte"
+  },
+  "signup": {
+    "title": "Inscription",
+    "submit": "Créer mon compte",
+    "passwordRule": "Utilisez au moins 8 caractères.",
+    "haveAccount": "Déjà un compte ?",
+    "login": "Se connecter"
+  },
+  "confirm": {
+    "title": "Confirmer le compte",
+    "description": "Saisissez le code reçu pour activer votre compte.",
+    "submit": "Confirmer",
+    "doneTitle": "Compte confirmé",
+    "doneDescription": "Vous pouvez maintenant vous connecter."
+  },
+  "areas": {
+    "title": "Mes AREA",
+    "empty": "Vous n'avez encore aucune AREA.",
+    "enabled": "Activée",
+    "disabled": "Désactivée",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "enableLabel": "Activer {{name}}",
+    "disableLabel": "Désactiver {{name}}",
+    "deleteLabel": "Supprimer {{name}}",
+    "deleteTitle": "Supprimer cette AREA ?",
+    "deleteText": "« {{name}} » sera supprimée. Cette action est définitive.",
+    "create": "Créer une AREA"
+  },
+  "history": {
+    "title": "Historique",
+    "empty": "Rien ne s'est encore exécuté.",
+    "status": {
+      "success": "réussi",
+      "failed": "échoué",
+      "skipped": "ignoré"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subscribed": "Abonné",
+    "subscribe": "S'abonner à {{name}}",
+    "unsubscribe": "Se désabonner de {{name}}",
+    "subscribeShort": "S'abonner",
+    "unsubscribeShort": "Se désabonner"
+  },
+  "connections": {
+    "title": "Connexions",
+    "intro": "Connectez vos comptes aux services utilisables par AREA.",
+    "connect": "Connecter",
+    "disconnect": "Déconnecter",
+    "connectAria": "Connecter {{name}}",
+    "disconnectAria": "Déconnecter {{name}}",
+    "connected": "Connecté",
+    "notConnected": "Non connecté",
+    "disabled": "Indisponible",
+    "account": "Compte : {{name}}",
+    "since": "Depuis le {{date}}",
+    "empty": "Aucun service disponible.",
+    "okMessage": "{{name}} connecté.",
+    "failMessage": "La connexion à {{name}} a échoué.",
+    "disconnected": "{{name}} déconnecté.",
+    "manage": "Gérer les connexions"
+  },
+  "account": {
+    "title": "Mon compte",
+    "profile": "Profil",
+    "updated": "Nom d'utilisateur mis à jour.",
+    "logout": "Se déconnecter",
+    "delete": "Supprimer mon compte",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteText": "Votre compte, vos AREA et vos abonnements seront supprimés définitivement.",
+    "deleteConfirm": "Supprimer mon compte"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil"
+  },
+  "builder": {
+    "title": "Nouvelle AREA",
+    "name": "Nom",
+    "service": "Service",
+    "action": "Action",
+    "reactionsTitle": "Réactions",
+    "reaction": "Réaction",
+    "addReaction": "Ajouter une réaction",
+    "removeNode": "Supprimer node_{{n}}",
+    "insertIn": "Insérer dans {{label}}",
+    "chooseValue": "Choisir une valeur",
+    "condition": "Condition",
+    "addCondition": "Ajouter une condition",
+    "valueToTest": "Valeur à tester",
+    "operator": "Opérateur",
+    "comparedWith": "Comparée à",
+    "ifTrue": "Si la condition est vraie",
+    "otherwise": "Sinon",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "needServices": "Abonnez-vous à un service avec une Action et à un service avec une Réaction dans",
+    "needServicesLink": "Services",
+    "op": {
+      "equals": "est égal à",
+      "not_equals": "est différent de",
+      "contains": "contient",
+      "greater": "est supérieur à",
+      "less": "est inférieur à",
+      "exists": "existe"
+    },
+    "err": {
+      "name": "Donnez un nom à l'AREA.",
+      "chooseReaction": "{{node}} : choisissez une réaction.",
+      "required": "{{node}} : « {{label}} » est obligatoire.",
+      "undeclared": "{{node}} : {{ref}} n'est pas une valeur déclarée avant ce nœud.",
+      "condRef": "Condition : choisissez une valeur à tester.",
+      "condValue": "Condition : renseignez la valeur de comparaison.",
+      "atLeastOne": "Ajoutez au moins une réaction."
+    }
+  }
+}
