@@ -57,28 +57,14 @@ const CatalogueServiceSchema = z
   })
   .openapi("CatalogueService");
 
-const CatalogueSchema = z
+export const CatalogueSchema = z
   .object({
     version: z.literal(1),
     services: z.array(CatalogueServiceSchema)
   })
   .openapi("Catalogue");
 
-registry.register("Catalogue", CatalogueSchema);
-
-registry.registerPath({
-  method: "get",
-  path: "/catalogue",
-  tags: ["Catalogue"],
-  summary: "Get service catalogue",
-  responses: {
-    200: {
-      description: "Service catalogue",
-      content: {
-        "application/json": {
-          schema: CatalogueSchema
-        }
-      }
-    }
-  }
-});
+export type CatalogueAction = z.infer<typeof CatalogueActionSchema>;
+export type CatalogueReaction = z.infer<typeof CatalogueReactionSchema>;
+export type CatalogueService = z.infer<typeof CatalogueServiceSchema>;
+export type Catalogue = z.infer<typeof CatalogueSchema>;
