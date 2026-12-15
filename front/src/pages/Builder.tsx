@@ -277,7 +277,7 @@ export default function Builder() {
       )}
       {!loading && !loadError && !canBuild && (
         <p>
-          {t("builder.needServices")} <Link to="/connections">{t("builder.needServicesLink")}</Link>.
+          {t("builder.needServices")} <Link to="/app/services">{t("builder.needServicesLink")}</Link>.
         </p>
       )}
 
@@ -345,7 +345,6 @@ export default function Builder() {
             nodes={mainNodes}
             services={servicesWithReactions}
             firstNumber={1}
-            getRefs={(index) => getRefs("main", index)}
             onChange={setMainNodes}
           />
 
@@ -398,7 +397,6 @@ export default function Builder() {
                 nodes={thenNodes}
                 services={servicesWithReactions}
                 firstNumber={thenStart}
-                getRefs={(index) => getRefs("then", index)}
                 onChange={setThenNodes}
               />
               <ReactionList
@@ -407,7 +405,6 @@ export default function Builder() {
                 nodes={elseNodes}
                 services={servicesWithReactions}
                 firstNumber={elseStart}
-                getRefs={(index) => getRefs("else", index)}
                 onChange={setElseNodes}
               />
             </>

@@ -89,9 +89,6 @@ export default function Account() {
           <button className="btn btn-danger" onClick={() => setConfirming(true)}>
             {t("account.delete")}
           </button>
-          <Link className="btn btn-primary" to="/connections" style={{ marginLeft: "auto" }}>
-            {t("connections.manage")}
-          </Link>
         </div>
       </div>
       {confirming && (

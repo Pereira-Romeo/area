@@ -5,7 +5,6 @@ import { isNative } from "./platform";
 import Account from "./pages/Account";
 import Areas from "./pages/Areas";
 import Builder from "./pages/Builder";
-import Connections from "./pages/Connections";
 import History from "./pages/History";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -36,11 +35,6 @@ export default function App() {
         <Route path="services" element={<Services />} />
         <Route path="history" element={<History />} />
         <Route path="account" element={<Account />} />
-      </Route>
-      <Route
-        element={<RequireAuth> <AppLayout /> </RequireAuth>}
-      >
-        <Route path="/connections" element={<Connections />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
