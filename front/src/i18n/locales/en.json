@@ -180,7 +180,6 @@
     "reaction": "REAction",
     "addReaction": "Add a REAction",
     "removeNode": "Remove node_{{n}}",
-    "insertIn": "Insert in {{label}}",
     "chooseValue": "Choose a value",
     "condition": "Condition",
     "addCondition": "Add a condition",
