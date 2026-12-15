@@ -29,13 +29,13 @@ This client is the platform's interface. It displays what the server returns and
 | `/app` | logged in | yes | yes | Menu with a greeting and shortcuts |
 | `/app/areas` | logged in | yes | yes | List of AREAs, enable / disable / run / delete |
 | `/app/areas/new` | logged in | yes | **no** | AREA builder |
-| `/app/services` | logged in | yes | yes | Catalog of services and whether each one is active |
+| `/app/services` | logged in | yes | yes | Connect or disconnect third-party accounts, choose active services |
 | `/app/history` | logged in | yes | yes | Runs of each AREA with status and error |
 | `/app/account` | logged in | yes | yes | Account email, log out |
-| `/connections` | logged in | yes | yes | Connect or disconnect third-party accounts, choose active services |
+| `/connections` | public | yes | yes | Old address, redirects to `/app/services` (query string kept) |
 | `*` | public | yes | yes | Page not found |
 
-Pages under `/app` and `/connections` are protected: without a logged-in user, `RequireAuth` redirects to `/login`.
+Pages under `/app` are protected: without a logged-in user, `RequireAuth` redirects to `/login`.
 
 ## 4. One front for the web and the Android app
 
