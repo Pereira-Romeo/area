@@ -1,3 +1,10 @@
+---
+name: Regular Issue
+about: Standard task with a definition of done
+type: Task
+
+---
+
 **Description:**
 
 
