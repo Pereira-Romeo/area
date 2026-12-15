@@ -25,6 +25,11 @@ done
 to_check=""
 warning=""
 error=""
+
+format_output_line() {
+    printf "\t%b%s%b:%s:%b%s%b" "$RED" "${1%%:*}" "$CLEAR" "$(echo "$1" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$1" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR"
+}
+
 if [ "$trimed_var" != "" ]; then # If some env var are found then check all file
     trimed_var="${trimed_var%\\*}"
 
@@ -34,30 +39,30 @@ if [ "$trimed_var" != "" ]; then # If some env var are found then check all file
         extention="${file##*.}"
         if [ "$extention" = "ts" ]; then
             if [[ "$ligne" == *log* || "$ligne" == *return* ]]; then
-                error+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
+                error+="$(format_output_line "$ligne")"$'\n'
             else
-                to_check+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
+                to_check+="$(format_output_line "$ligne")"$'\n'
             fi
         fi
-    done < <(grep -rn "process.env." .)
+    done < <(grep -rn "process.env." . --exclude-dir=node_modules)
 
     ## Check all usage of env value
     while IFS= read -r ligne; do
         file="${ligne%%:*}"
         extention="${file##*.}"
         if [ "$extention" = "md" ]; then
-            warning+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
+            warning+="$(format_output_line "$ligne")"$'\n'
         elif [ "$extention" != "env" ] && [ "$extention" != "example" ]; then
-            error+="$(printf "\t%b%s%b:%s:%b%s%b" "$RED" "${ligne%%:*}" "$CLEAR" "$(echo "$ligne" | sed -E 's/^[^:]*:([^:]*):.*/\1/')" "$YELLOW" "$(echo "$ligne" | sed -E 's/^[^:]*:[^:]*://')" "$CLEAR")"$'\n'
+            error+="$(format_output_line "$ligne")"$'\n'
         fi
-    done < <(grep -rn "$trimed_var" .)
+    done < <(grep -rn "$trimed_var" . --exclude-dir=node_modules)
 fi
 
 ###
 ### Display all warning and error
 ###
 printf "ENVIRONMENT VARIABLES USED:\n%s" "$to_check"
-if [ "$warning" = "" ]; then
+if [ "$to_check" = "" ]; then
     printf "\tNo environment variable used\n"
 fi
 
