@@ -1,6 +1,5 @@
 import { extendZodWithOpenApi } from "@asteasolutions/zod-to-openapi";
 import { z } from "zod";
-import { registry } from "../openapi.js";
 
 extendZodWithOpenApi(z);
 

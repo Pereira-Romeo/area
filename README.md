@@ -59,10 +59,13 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ## Once you started the project
 
 The frontend will be available at:\
-**[to be done]()**
+**[localhost:8081](http://localhost:8081)**
 
 The backend will be available at:\
 **[localhost:8080](http://localhost:8080)**
+
+the Rest API of the back sits at:\
+**[localhost:8080/docs](http://localhost:8080/docs)**
 
 > [!IMPORTANT]
 > <details>

@@ -1,5 +1,6 @@
-import { boolean, integer, snakeCase, timestamp, varchar, text, unique, jsonb, pgTable, serial, uuid } from "drizzle-orm/pg-core";
+import { boolean, integer, snakeCase, timestamp, varchar, text, unique, jsonb, serial, uuid } from "drizzle-orm/pg-core";
 import type { Node, WorkflowDef } from "../workflow/workflowSchema.js";
+import { Outputs } from "../sdk/types.js";
 
 //on changing schema, don't forget to generate, in area/back/ run:
 //npx drizzle-kit generate
@@ -95,7 +96,7 @@ export const workflowRuns = snakeCase.table(
       enum: ["queued", "running", "succeeded", "failed"]
     }).notNull(),
     error: text("error"),
-    steps: jsonb("steps").$type<Record<string, unknown>>(), // final scope snapshot
+    steps: jsonb("steps").$type<{ id: string; outputs: Outputs }[]>(),
     startedAt: timestamp("started_at"),
     finishedAt: timestamp("finished_at")
   },

@@ -21,5 +21,6 @@ These will only be done if we have time.
 | ENG-ASYNC | Asynchronous execution | 3 | [ ] |
 | SYS-HEALTH | Health checks | 1 | [ ] |
 | ENG-ADMIN | Administration area | 2 | [ ] |
+| ENG-EXT | Extensible connectors | 2 | [ ] |
 
-Additionals total: 6
+Additionals total: 8
