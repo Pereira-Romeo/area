@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { login } from "../api";
 import { useAuth } from "../auth";
+import PasswordInput from "../components/PasswordInput";
 import PublicHeader from "../components/PublicHeader";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -72,9 +73,8 @@ export default function Login() {
             </div>
             <div className="field">
               <label htmlFor="password">{t("fields.password")}</label>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 autoComplete="current-password"
                 required
                 value={password}

@@ -32,7 +32,7 @@
     "username": "Username",
     "email": "Email address",
     "password": "Password",
-    "newPassword": "Password (8 characters minimum)",
+    "newPassword": "Password",
     "code": "Confirmation code"
   },
   "home": {
@@ -76,7 +76,6 @@
   "signup": {
     "title": "Sign up",
     "submit": "Create my account",
-    "passwordRule": "Use at least 8 characters.",
     "haveAccount": "Already have an account?",
     "login": "Login"
   },
@@ -211,6 +210,21 @@
     "optional": "(optional)",
     "hint": {
       "array": "comma separated"
+    }
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password",
+    "met": "met",
+    "unmet": "not met",
+    "invalid": "The password does not meet all the rules.",
+    "rule": {
+      "special": "1 special character (not a space)",
+      "upper": "1 uppercase letter",
+      "lower": "1 lowercase letter",
+      "digit": "1 digit",
+      "length": "8 to 128 characters",
+      "ascii": "No accents or non-keyboard characters (é, €, emoji…)"
     }
   }
 }
