@@ -4,10 +4,20 @@ import type { Catalog, Param, ParamType, Provider, Run, Service, User, Workflow,
 export class ApiError extends Error {
   kind: "noServer" | "unreachable" | "http" | "unavailable";
   status: number;
-  constructor(kind: ApiError["kind"], status = 0) {
+  serverMessage: string;
+  fieldErrors: Record<string, string[]>;
+  details: string[];
+  constructor(kind: ApiError["kind"], status = 0, body: any = null) {
     super(kind);
     this.kind = kind;
     this.status = status;
+    const message = body?.message;
+    this.serverMessage = typeof message === "string" ? message : Array.isArray(message) ? message.join(" ") : "";
+    this.fieldErrors = body?.errors?.fieldErrors || {};
+    this.details = [
+      ...(Array.isArray(body?.errors) ? body.errors : []),
+      ...(Array.isArray(body?.errors?.formErrors) ? body.errors.formErrors : []),
+    ].filter((line: unknown) => typeof line === "string");
   }
 }
 
@@ -34,8 +44,14 @@ async function request(method: string, path: string, body?: any) {
     throw new ApiError("unreachable");
   }
 
-  if (!response.ok)
-    throw new ApiError("http", response.status);
+  if (!response.ok) {
+    let errorBody = null;
+    try {
+      errorBody = await response.json();
+    } catch {
+    }
+    throw new ApiError("http", response.status, errorBody);
+  }
 
   if (response.status === 204)
     return null;
