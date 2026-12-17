@@ -3,6 +3,8 @@ import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { login, signup } from "../api";
+import PasswordInput from "../components/PasswordInput";
+import PasswordRules, { passwordIsValid } from "../components/PasswordRules";
 import PublicHeader from "../components/PublicHeader";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -21,6 +23,10 @@ export default function Signup() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (!passwordIsValid(password)) {
+      setError(t("password.invalid"));
+      return;
+    }
     try {
       await signup(name, email, password);
       setUser(await login(email, password));
@@ -65,22 +71,19 @@ export default function Signup() {
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
-            <div className="field">
+            <div className="field password-field">
               <label htmlFor="password">{t("fields.newPassword")}</label>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={128}
-                aria-describedby="password-rule"
+                aria-describedby="password-rules"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <p id="password-rule" className="muted">
-                {t("signup.passwordRule")}
-              </p>
+              <PasswordRules id="password-rules" password={password} />
             </div>
             <button className="btn btn-primary btn-block">{t("signup.submit")}</button>
           </form>

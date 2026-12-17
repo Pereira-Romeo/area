@@ -8,4 +8,5 @@ dist
 Dockerfile
 .github
 doc
+backups/
 

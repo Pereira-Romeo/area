@@ -381,3 +381,130 @@ dd {
 .services-pick .badge {
   margin-left: auto;
 }
+
+/* ---------- Mot de passe ---------- */
+.password-input {
+  position: relative;
+}
+.password-input input {
+  padding-right: 3rem;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.password-toggle:hover {
+  color: var(--color-fg);
+}
+.password-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.password-field {
+  position: relative;
+}
+.password-rules {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  list-style: none;
+  font-size: 0.9rem;
+  background: var(--color-raised);
+  border: var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.4rem);
+  transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+}
+.password-field:focus-within .password-rules {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.password-rules li {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+  gap: 0.6rem;
+}
+.rule-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: visible;
+}
+.rule-icon circle {
+  fill: var(--color-danger);
+  transition: fill 0.2s;
+}
+.rule-icon path {
+  fill: none;
+  stroke: var(--color-raised);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s, stroke-dashoffset 0.25s ease-out 0.05s;
+}
+.rule-icon .check {
+  opacity: 0;
+  stroke-dasharray: 13;
+  stroke-dashoffset: 13;
+}
+.password-rules li.ok .rule-icon {
+  animation: rule-pop 0.3s ease-out;
+}
+.password-rules li.ok circle {
+  fill: var(--color-success);
+}
+.password-rules li.ok .cross {
+  opacity: 0;
+}
+.password-rules li.ok .check {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+@keyframes rule-pop {
+  40% {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .password-rules,
+  .rule-icon circle,
+  .rule-icon path {
+    transition: none;
+  }
+  .password-rules li.ok .rule-icon {
+    animation: none;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
