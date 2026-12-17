@@ -34,7 +34,6 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(86400), //def: one day
 
-
   //--------------- Backups --------------------------------------//
   BACKUP_DIR: z.string().min(1).default("./backups"),
   BACKUP_SCHEDULE: z
@@ -47,7 +46,6 @@ const envSchema = z.object({
     .refine(isTimeZone, "unknown time zone, valid timezone ex: Europe/Paris"),
   //number of backup files kept
   BACKUP_KEEP: z.coerce.number().int().min(1).default(7),
-
 
   //--------------- OAuth setup ----------------------------------//
   //32 bytes in hex (64 characters), encrypts third party tokens in the database. Generate: openssl rand -hex 32
