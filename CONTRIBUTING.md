@@ -41,8 +41,9 @@ You may remove sections that don't apply to your work but stay clear and precise
 
 ## Issues
 
-You have **[2 issues templates](./.github/ISSUES_TEMPLATE/)** availble to choose from to quickly create a new issue. \
+You have **[3 issues templates](./.github/ISSUES_TEMPLATE/)** availble to choose from to quickly create a new issue. \
 
-a **[bug template](./.github/ISSUE_TEMPLATE/bug_report.md)** to warn with issues on the existing parts of the project.
-and a **[feature template](./.github/ISSUE_TEMPLATE/feature_request.md)** to request new features on the project.
+a **[regular issue template](./.github/ISSUE_TEMPLATE/01-regular_issue.md)** for common tasks/features to add (these aren't requests).
+a **[bug template](./.github/ISSUE_TEMPLATE/02-bug_report.md)** to warn with issues on the existing parts of the project.
+and a **[feature template](./.github/ISSUE_TEMPLATE/03-feature_request.md)** to request new features on the project.
 

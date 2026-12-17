@@ -25,6 +25,10 @@ services:
       - ./back/.env
     environment:
       PORT: "3000"
+      BACKUP_DIR: /backups
+    volumes:
+      - ./backups:/backups
+    stop_grace_period: 30s #give time to let the shutdown backup complete
     ports:
       - "8080:3000"
     healthcheck:
@@ -36,6 +40,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      backup-init:
+        condition: service_completed_successfully
+  #make sure the backup is readable and writable by the back
+  backup-init:
+    image: busybox:1.37
+    network_mode: none
+    command: ["sh", "-c", "chown -R 1000:1000 /backups && chmod 700 /backups"]
+    volumes:
+      - ./backups:/backups
+
+
   web:
     build:
       context: ./front
