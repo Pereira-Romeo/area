@@ -30,3 +30,29 @@ services:
         condition: service_healthy
       back:
         condition: service_healthy
+
+  web:
+    build: !reset null
+    image: node:22-alpine
+    working_dir: /app
+    init: true
+    # --host: listen on 0.0.0.0 so the port is reachable from outside the container.
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0 --port 5173"]
+    environment:
+      # vite.config.ts proxies /api/* to this address
+      API_TARGET: http://back:3000
+      # Uncomment if hot reload doesn't trigger (Docker Desktop on macOS/Windows, WSL with
+      # the project on a Windows drive): file events don't cross the bind mount there.
+      # CHOKIDAR_USEPOLLING: "true"
+    ports: !override
+      - "8081:5173"
+    volumes: !override
+      - ./front:/app
+      - web-node-modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173/"]
+      start_period: 120s # npm ci runs before the server starts
+    mem_limit: 1g # vite + npm ci need more than the 256m of the production service
+
+volumes:
+  web-node-modules:

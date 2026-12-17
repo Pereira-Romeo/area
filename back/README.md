@@ -14,6 +14,15 @@ JWT_SECRET=change-me-change-me-change-me-change-me
 JWT_EXPIRES_IN_SECONDS=86400
 
 
+################### Backups ########################################
+#when backups are taken (cron: minute hour day month weekday), here every day at 3 in the morning
+BACKUP_SCHEDULE="0 3 * * *"
+#time zone of the schedule, ex: Europe/Paris or UTC
+BACKUP_TIMEZONE=Europe/Paris
+#number of backup files kept
+BACKUP_KEEP=7
+
+
 ####################################################################
 ################### Providers ######################################
 ####################################################################
@@ -56,6 +65,16 @@ Below is a description of each field:
 
 - `JWT_SECRET`: value to use when signing auth tokens, generate a safe one (at least 32 characters, ex: `openssl rand -hex 32`).
 - `JWT_EXPIRES_IN_SECONDS`: for how long a token is valid in seconds (86400 is a day).
+
+### Backups
+
+All optional, see [backup and restore](../doc/backup_and_restore.md).
+
+- `BACKUP_SCHEDULE`: when backups are taken, in cron syntax `minute hour day month weekday` (default `0 3 * * *`, every day at 3:00).
+- `BACKUP_TIMEZONE`: time zone the schedule is read in (default `Europe/Paris`), ex: `UTC`.
+- `BACKUP_KEEP`: number of backup files kept (default 7).
+- `BACKUP_DIR`: folder the backups are written to (default `./backups`)
+
 
 ### OAuth setup
 

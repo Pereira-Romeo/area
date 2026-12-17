@@ -1,0 +1,10 @@
+ENVIRONMENT VARIABLES USED:
+	[0;31m./back/drizzle.config.ts[0m:3:[0;33mconst url = process.env.DATABASE_URL;[0m
+	[0;31m./back/src/db/migrate.ts[0m:9:[0;33m  const connectionString = process.env.DATABASE_URL;[0m
+	[0;31m./back/src/main.ts[0m:10:[0;33m  await app.listen(process.env.PORT ?? 3000);[0m
+
+[0;33mWARNING:
+[0m	No warning
+
+[0;31mERROR:
+[0m	No error

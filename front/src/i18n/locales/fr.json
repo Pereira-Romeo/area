@@ -32,7 +32,7 @@
     "username": "Nom d'utilisateur",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
-    "newPassword": "Mot de passe (8 caractères minimum)",
+    "newPassword": "Mot de passe",
     "code": "Code de confirmation"
   },
   "home": {
@@ -76,7 +76,6 @@
   "signup": {
     "title": "Inscription",
     "submit": "Créer mon compte",
-    "passwordRule": "Utilisez au moins 8 caractères.",
     "haveAccount": "Déjà un compte ?",
     "login": "Se connecter"
   },
@@ -180,7 +179,6 @@
     "reaction": "Réaction",
     "addReaction": "Ajouter une réaction",
     "removeNode": "Supprimer node_{{n}}",
-    "insertIn": "Insérer dans {{label}}",
     "chooseValue": "Choisir une valeur",
     "condition": "Condition",
     "addCondition": "Ajouter une condition",
@@ -212,6 +210,21 @@
     "optional": "(facultatif)",
     "hint": {
       "array": "séparés par des virgules"
+    }
+  },
+  "password": {
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe",
+    "met": "respecté",
+    "unmet": "non respecté",
+    "invalid": "Le mot de passe ne respecte pas toutes les règles.",
+    "rule": {
+      "special": "1 caractère spécial (hors espace)",
+      "upper": "1 majuscule",
+      "lower": "1 minuscule",
+      "digit": "1 chiffre",
+      "length": "8 à 128 caractères",
+      "ascii": "Pas d'accents ni de caractères spéciaux hors clavier (é, €, emoji…)"
     }
   }
 }

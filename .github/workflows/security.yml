@@ -1,0 +1,25 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scan-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get all project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: run gitleaks
+        id: gitleaks
+        uses: gacts/gitleaks@v1
+
+      - name: send SARIF rapport to GitHub
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.gitleaks.outputs.sarif }}

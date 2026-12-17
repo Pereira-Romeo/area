@@ -9,13 +9,12 @@ type Props = {
   nodes: DraftNode[];
   services: Service[];
   firstNumber: number;
-  getRefs: (index: number) => string[];
   onChange: (nodes: DraftNode[]) => void;
 };
 
 export default function ReactionList(props: Props) {
   const { t } = useTranslation();
-  const { title, listName, nodes, services, firstNumber, getRefs, onChange } = props;
+  const { title, listName, nodes, services, firstNumber, onChange } = props;
 
   function addNode() {
     const service = services[0];
@@ -67,7 +66,6 @@ export default function ReactionList(props: Props) {
       {nodes.map((node, index) => {
         const service = services.find((s) => s.id === node.service);
         const reaction = service ? service.reactions.find((r) => r.id === node.reaction) : undefined;
-        const refs = getRefs(index);
         const id = listName + "-" + index;
 
         return (
@@ -109,36 +107,15 @@ export default function ReactionList(props: Props) {
               reaction.params.map((param) => {
                 const text = node.params[param.key] || "";
                 return (
-                  <div key={param.key} className="row">
-                    <div className="field">
-                      <label htmlFor={id + "-" + param.key}>{paramLabel(param)}</label>
-                      <input
-                        id={id + "-" + param.key}
-                        value={text}
-                        inputMode={param.type === "number" || param.type === "integer" ? "decimal" : undefined}
-                        placeholder={placeholder(param)}
-                        onChange={(e) => changeParam(index, param.key, e.target.value)}
-                      />
-                    </div>
-                    <div className="field">
-                      <label htmlFor={id + "-" + param.key + "-ref"}>{t("builder.insertIn", { label: param.label })}</label>
-                      <select
-                        id={id + "-" + param.key + "-ref"}
-                        value=""
-                        onChange={(e) => {
-                          if (e.target.value !== "") {
-                            changeParam(index, param.key, text + "{{ " + e.target.value + " }}");
-                          }
-                        }}
-                      >
-                        <option value="">{t("builder.chooseValue")}</option>
-                        {refs.map((ref) => (
-                          <option key={ref} value={ref}>
-                            {ref}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                  <div key={param.key} className="field">
+                    <label htmlFor={id + "-" + param.key}>{paramLabel(param)}</label>
+                    <input
+                      id={id + "-" + param.key}
+                      value={text}
+                      inputMode={param.type === "number" || param.type === "integer" ? "decimal" : undefined}
+                      placeholder={placeholder(param)}
+                      onChange={(e) => changeParam(index, param.key, e.target.value)}
+                    />
                   </div>
                 );
               })}
