@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import ReactionList from "../components/ReactionList";
+import { toast } from "../components/toast";
 import type { DraftNode } from "../components/ReactionList";
 import { createWorkflow, getCatalog, getProviders } from "../api";
 import { errorText } from "../i18n/errors";
@@ -256,6 +257,7 @@ export default function Builder() {
 
     try {
       await createWorkflow(draft);
+      toast.success(t("toast.area.created", { name: draft.name }));
       navigate("/app/areas");
     } catch (err) {
       setErrors([errorText(err, t)]);

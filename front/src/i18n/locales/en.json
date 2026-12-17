@@ -25,7 +25,30 @@
     "unreachable": "Cannot reach the server. Check the address and your connection.",
     "http": "The request failed (code {{status}}).",
     "oidc": "OpenID Connect is not available yet.",
-    "unknown": "Something went wrong."
+    "unknown": "Something went wrong.",
+    "server": {
+      "emailUsed": "An account already uses this email address.",
+      "invalidCredentials": "Wrong email address or password.",
+      "accountDisabled": "This account is disabled.",
+      "emailNotVerified": "Confirm your email address first.",
+      "sessionExpired": "Your session expired. Log in again."
+    },
+    "field": {
+      "missingRules": "{{label}}: missing {{rules}}.",
+      "email": "The email address is not valid.",
+      "tooShort": "{{label}}: too short.",
+      "tooLong": "{{label}}: too long."
+    },
+    "status": {
+      "400": "The request is not valid.",
+      "401": "You need to log in again.",
+      "403": "You don't have access to this action.",
+      "404": "Not found.",
+      "409": "This already exists.",
+      "422": "Some information is not valid.",
+      "429": "Too many attempts. Try again in a moment.",
+      "server": "The server ran into a problem. Try again later."
+    }
   },
   "fields": {
     "name": "Name",
@@ -101,8 +124,7 @@
     "create": "Create an AREA",
     "run": "Run",
     "runLabel": "Run {{name}} now",
-    "runStarted": "{{name}} started.",
-    "seeHistory": "See history"
+    "runStarted": "{{name}} started."
   },
   "history": {
     "title": "History",
@@ -226,5 +248,46 @@
       "length": "8 to 128 characters",
       "ascii": "No accents or non-keyboard characters (é, €, emoji…)"
     }
+  },
+  "toast": {
+    "region": "Notifications",
+    "close": "Close",
+    "signup": {
+      "title": "Account created",
+      "message": "Welcome to AREA, {{name}}!"
+    },
+    "login": "Logged in",
+    "logout": "You are logged out.",
+    "account": {
+      "saveFailed": "Could not save the profile",
+      "deleted": "Your account was deleted.",
+      "deleteFailed": "Could not delete the account"
+    },
+    "area": {
+      "created": "AREA \"{{name}}\" created",
+      "enabled": "\"{{name}}\" enabled",
+      "disabled": "\"{{name}}\" disabled",
+      "toggleFailed": "Could not change \"{{name}}\"",
+      "deleted": "\"{{name}}\" deleted",
+      "deleteFailed": "Could not delete \"{{name}}\""
+    },
+    "run": {
+      "started": "You will be told when it finishes.",
+      "startFailed": "Could not run \"{{name}}\"",
+      "succeeded": "\"{{name}}\" ran",
+      "duration": "Finished in {{seconds}} s.",
+      "failed": "\"{{name}}\" failed",
+      "stillRunning": "\"{{name}}\" is still running",
+      "seeHistory": "Check the history to see the result."
+    },
+    "service": {
+      "needsReconnect": "{{name}} needs to be reconnected",
+      "disconnectFailed": "Could not disconnect {{name}}"
+    }
+  },
+  "validation": {
+    "required": "{{label}} is required.",
+    "emailAt": "The email address is missing an \"@\".",
+    "minLength": "{{label}}: at least {{count}} characters."
   }
 }

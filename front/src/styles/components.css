@@ -279,12 +279,37 @@ details ol {
 /* ---------- Messages et pastilles ---------- */
 .alert,
 .notice {
-  padding: 0.8rem 1rem;
+  --box-color: var(--color-accent);
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
   margin-bottom: var(--gap);
-  background: var(--color-surface);
-  border: var(--border-soft);
-  border-left: 4px solid var(--color-accent);
+  line-height: 1.45;
+  background: color-mix(in srgb, var(--box-color) 9%, var(--color-raised));
+  border: 1px solid color-mix(in srgb, var(--box-color) 35%, transparent);
   border-radius: var(--radius);
+}
+.alert {
+  --box-color: var(--color-danger);
+}
+.alert::before,
+.notice::before {
+  content: "!";
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-raised);
+  background: var(--box-color);
+  border-radius: 50%;
+}
+.notice::before {
+  content: "i";
 }
 .alert ul {
   margin: 0;
@@ -450,40 +475,37 @@ dd {
   gap: 0.6rem;
 }
 .rule-icon {
+  position: relative;
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
-  overflow: visible;
+  color: var(--color-raised);
+  background: var(--color-danger);
+  border-radius: 50%;
+  transition: background 0.2s;
 }
-.rule-icon circle {
-  fill: var(--color-danger);
-  transition: fill 0.2s;
-}
-.rule-icon path {
-  fill: none;
-  stroke: var(--color-raised);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity 0.15s, stroke-dashoffset 0.25s ease-out 0.05s;
+.rule-icon .icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.2s, transform 0.25s ease-out;
 }
 .rule-icon .check {
   opacity: 0;
-  stroke-dasharray: 13;
-  stroke-dashoffset: 13;
+  transform: scale(0.4) rotate(-30deg);
 }
 .password-rules li.ok .rule-icon {
+  background: var(--color-success);
   animation: rule-pop 0.3s ease-out;
-}
-.password-rules li.ok circle {
-  fill: var(--color-success);
 }
 .password-rules li.ok .cross {
   opacity: 0;
+  transform: scale(0.4) rotate(30deg);
 }
 .password-rules li.ok .check {
   opacity: 1;
-  stroke-dashoffset: 0;
+  transform: none;
 }
 @keyframes rule-pop {
   40% {
@@ -492,8 +514,8 @@ dd {
 }
 @media (prefers-reduced-motion: reduce) {
   .password-rules,
-  .rule-icon circle,
-  .rule-icon path {
+  .rule-icon,
+  .rule-icon .icon {
     transition: none;
   }
   .password-rules li.ok .rule-icon {
@@ -507,4 +529,155 @@ dd {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.toaster {
+  position: fixed;
+  top: 4.75rem;
+  right: 1rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.toast {
+  --toast-color: var(--color-accent);
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: var(--color-raised);
+  border: var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+  animation: toast-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.toast.leaving {
+  animation: toast-out 0.2s ease-in forwards;
+}
+.toast-success { --toast-color: var(--color-success); }
+.toast-error { --toast-color: var(--color-danger); }
+.toast-warning { --toast-color: var(--color-warning); }
+.toast-info,
+.toast-workflow { --toast-color: var(--color-accent); }
+
+.toast-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: 1rem;
+  color: var(--toast-color);
+  background: color-mix(in srgb, var(--toast-color) 16%, var(--color-raised));
+  border-radius: 50%;
+}
+.toast-icon .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.toast-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+}
+.toast-title {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.toast-message {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+.toast-close {
+  flex: none;
+  padding: 0 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  border-left: var(--border-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.toast-close:hover {
+  color: var(--color-accent-hover);
+  background: var(--color-surface);
+}
+.toast-close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem) scale(0.98);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+}
+@media (max-width: 40rem) {
+  .toaster {
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.leaving {
+    animation-duration: 0.01ms;
+  }
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-danger);
+}
+.field-error::before {
+  content: "!";
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.7rem;
+  color: var(--color-raised);
+  background: var(--color-danger);
+  border-radius: 50%;
+}
+input[aria-invalid="true"],
+input[aria-invalid="true"]:hover {
+  border-color: var(--color-danger);
+}
+input[aria-invalid="true"]:focus-visible {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-danger) 15%, transparent), 0 0 0 2px var(--color-danger);
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }

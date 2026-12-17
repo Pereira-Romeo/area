@@ -25,7 +25,30 @@
     "unreachable": "Serveur injoignable. Vérifiez l'adresse et votre connexion.",
     "http": "La requête a échoué (code {{status}}).",
     "oidc": "OpenID Connect n'est pas encore disponible.",
-    "unknown": "Une erreur est survenue."
+    "unknown": "Une erreur est survenue.",
+    "server": {
+      "emailUsed": "Un compte existe déjà avec cette adresse e-mail.",
+      "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+      "accountDisabled": "Ce compte est désactivé.",
+      "emailNotVerified": "Confirmez d'abord votre adresse e-mail.",
+      "sessionExpired": "Votre session a expiré. Reconnectez-vous."
+    },
+    "field": {
+      "missingRules": "{{label}} : il manque {{rules}}.",
+      "email": "L'adresse e-mail n'est pas valide.",
+      "tooShort": "{{label}} : trop court.",
+      "tooLong": "{{label}} : trop long."
+    },
+    "status": {
+      "400": "La demande n'est pas valide.",
+      "401": "Vous devez vous reconnecter.",
+      "403": "Vous n'avez pas accès à cette action.",
+      "404": "Élément introuvable.",
+      "409": "Cet élément existe déjà.",
+      "422": "Certaines informations ne sont pas valides.",
+      "429": "Trop de tentatives. Réessayez dans un moment.",
+      "server": "Le serveur a rencontré un problème. Réessayez plus tard."
+    }
   },
   "fields": {
     "name": "Nom",
@@ -101,8 +124,7 @@
     "create": "Créer une AREA",
     "run": "Lancer",
     "runLabel": "Lancer {{name}} maintenant",
-    "runStarted": "{{name}} lancée.",
-    "seeHistory": "Voir l'historique"
+    "runStarted": "{{name}} lancée."
   },
   "history": {
     "title": "Historique",
@@ -226,5 +248,46 @@
       "length": "8 à 128 caractères",
       "ascii": "Pas d'accents ni de caractères spéciaux hors clavier (é, €, emoji…)"
     }
+  },
+  "toast": {
+    "region": "Notifications",
+    "close": "Fermer",
+    "signup": {
+      "title": "Compte créé",
+      "message": "Bienvenue sur AREA, {{name}} !"
+    },
+    "login": "Connexion réussie",
+    "logout": "Vous êtes déconnecté.",
+    "account": {
+      "saveFailed": "Impossible d'enregistrer le profil",
+      "deleted": "Votre compte a été supprimé.",
+      "deleteFailed": "Impossible de supprimer le compte"
+    },
+    "area": {
+      "created": "AREA « {{name}} » créée",
+      "enabled": "« {{name}} » activée",
+      "disabled": "« {{name}} » désactivée",
+      "toggleFailed": "Impossible de modifier « {{name}} »",
+      "deleted": "« {{name}} » supprimée",
+      "deleteFailed": "Impossible de supprimer « {{name}} »"
+    },
+    "run": {
+      "started": "Vous serez prévenu à la fin de l'exécution.",
+      "startFailed": "Impossible de lancer « {{name}} »",
+      "succeeded": "« {{name}} » exécutée",
+      "duration": "Terminée en {{seconds}} s.",
+      "failed": "« {{name}} » a échoué",
+      "stillRunning": "« {{name}} » est toujours en cours",
+      "seeHistory": "Consultez l'historique pour voir le résultat."
+    },
+    "service": {
+      "needsReconnect": "{{name}} doit être reconnecté",
+      "disconnectFailed": "Impossible de déconnecter {{name}}"
+    }
+  },
+  "validation": {
+    "required": "{{label}} : champ obligatoire.",
+    "emailAt": "Il manque le « @ » dans l'adresse e-mail.",
+    "minLength": "{{label}} : {{count}} caractères minimum."
   }
 }
