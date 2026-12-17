@@ -5,6 +5,7 @@ import { setupDocs } from "./openapi.js";
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   setupDocs(app);
+  app.enableShutdownHooks();
   await app.listen(3000);
 }
 await bootstrap();
