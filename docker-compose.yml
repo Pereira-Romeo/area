@@ -29,8 +29,6 @@ services:
     volumes:
       - ./backups:/backups
     stop_grace_period: 30s #give time to let the shutdown backup complete
-    ports:
-      - "8080:3000"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
       interval: 30s
