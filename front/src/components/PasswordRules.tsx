@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Icon from "./Icon";
 
 const RULES = [
   { key: "special", test: (p: string) => /[^A-Za-z0-9\s]/.test(p) },
@@ -24,11 +25,10 @@ export default function PasswordRules({ id, password }: Props) {
         const ok = rule.test(password);
         return (
           <li key={rule.key} className={ok ? "ok" : undefined}>
-            <svg className="rule-icon" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="10" r="10" />
-              <path className="cross" d="M7 7l6 6M13 7l-6 6" />
-              <path className="check" d="M5.75 10.25l2.75 2.75 5.75-5.75" />
-            </svg>
+            <span className="rule-icon" aria-hidden="true">
+              <Icon name="rule-cross" className="cross" />
+              <Icon name="rule-check" className="check" />
+            </span>
             <span>
               {t("password.rule." + rule.key)}
               <span className="visually-hidden"> : {t(ok ? "password.met" : "password.unmet")}</span>

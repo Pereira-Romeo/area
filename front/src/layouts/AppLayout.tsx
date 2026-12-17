@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import Icon from "../components/Icon";
 import LanguageSwitch from "../components/LanguageSwitch";
 import { isNative } from "../platform";
 
@@ -24,7 +25,7 @@ export default function AppLayout() {
         <div className="header-tools">
           <LanguageSwitch />
           <NavLink to="/app/account" end className="icon-button" aria-label={t("nav.account")}>
-              <img src="/assets/profile.png" alt="AREA" width="40" height="40" />
+            <Icon name="account" size={22} />
           </NavLink>
         </div>
       </header>
