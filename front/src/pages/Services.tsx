@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { disconnectProvider, getProviders, startOAuth } from "../api";
+import { toast } from "../components/toast";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
 import type { Provider } from "../types";
@@ -12,15 +13,19 @@ export default function Services() {
   const [providers, setProviders] = useState<Provider[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState("");
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   usePageTitle(t("services.title"));
 
-  async function load() {
+  async function load(warn = false) {
     try {
       const list = await getProviders();
       setProviders(list);
+      if (warn) {
+        for (const provider of list)
+          if (provider.connection?.status === "needs_reconnect")
+            toast.warning(t("toast.service.needsReconnect", { name: provider.displayName }));
+      }
       const ticked: Record<string, string[]> = {};
       for (const provider of list)
         ticked[provider.id] = provider.services.filter((s) => s.active).map((s) => s.id);
@@ -32,33 +37,31 @@ export default function Services() {
   }
 
   useEffect(() => {
-    load();
+    load(true);
   }, []);
 
   useEffect(() => {
     const provider = params.get("provider");
     const status = params.get("status");
-    if (!provider || !status)
+    if (loading || !provider || !status)
       return;
     const name = providers.find((p) => p.id === provider)?.displayName || provider;
     if (status === "ok")
-      setMessage(t("connections.okMessage", { name }));
+      toast.success(t("connections.okMessage", { name }));
     else {
       const reason = params.get("reason");
       const detail = reason ? t("connections.reason." + reason, { defaultValue: reason }) : "";
-      setError(t("connections.failMessage", { name }) + (detail ? " " + detail : ""));
+      toast.error(t("connections.failMessage", { name }), { message: detail || undefined });
     }
     setParams({}, { replace: true });
-  }, [params, providers.length]);
+  }, [params, loading]);
 
   async function handleConnect(provider: Provider) {
-    setMessage("");
-    setError("");
     setBusy(provider.id);
     try {
       window.location.href = await startOAuth(provider.id, selected[provider.id] || []);
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("connections.failMessage", { name: provider.displayName }), { message: errorText(err, t) });
       setBusy("");
     }
   }
@@ -75,15 +78,13 @@ export default function Services() {
   }
 
   async function handleDisconnect(provider: Provider) {
-    setMessage("");
-    setError("");
     setBusy(provider.id);
     try {
       await disconnectProvider(provider.id);
-      setMessage(t("connections.disconnected", { name: provider.displayName }));
+      toast.info(t("connections.disconnected", { name: provider.displayName }));
       await load();
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.service.disconnectFailed", { name: provider.displayName }), { message: errorText(err, t) });
     }
     setBusy("");
   }
@@ -97,7 +98,6 @@ export default function Services() {
         </div>
       </div>
       {loading && <p role="status">{t("common.loading")}</p>}
-      {message && (<p role="status" className="notice">{message}</p>)}
       {error && (<p role="alert" className="alert">{error}</p>)}
       {!loading && providers.length === 0 && !error && <p className="muted">{t("connections.empty")}</p>}
       <div className="grid">

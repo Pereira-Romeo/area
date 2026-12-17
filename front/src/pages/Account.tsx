@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {logout} from "../api";
 import { useAuth } from "../auth";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { toast } from "../components/toast";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
 
@@ -13,54 +14,41 @@ export default function Account() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState(user ? user.email : "");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
   usePageTitle(t("account.title"));
 
   async function handleSave(e: FormEvent) {
     e.preventDefault();
-    setMessage("");
-    setError("");
     try {
       console.log("Update User", username);
-      setMessage(t("account.updated"));
+      toast.success(t("account.updated"));
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.account.saveFailed"), { message: errorText(err, t) });
     }
   }
 
   async function handleLogout() {
     await logout();
     setUser(null);
+    toast.info(t("toast.logout"));
     navigate("/");
   }
 
   async function handleDelete() {
     setConfirming(false);
-    setError("");
     try {
-      console.log("Account deleted"),
+      console.log("Account deleted");
       setUser(null);
+      toast.info(t("toast.account.deleted"));
       navigate("/");
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.account.deleteFailed"), { message: errorText(err, t) });
     }
   }
 
   return (
     <div className="narrow">
       <h1>{t("account.title")}</h1>
-      {message && (
-        <p role="status" className="notice">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="alert">
-          {error}
-        </p>
-      )}
       <div className="panel">
         <h2>{t("account.profile")}</h2>
         <dl>

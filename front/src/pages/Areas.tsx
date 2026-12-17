@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { toast } from "../components/toast";
+import { watchRun } from "../components/watchRun";
 import { deleteWorkflow, getCatalog, getWorkflows, runWorkflow, setWorkflowEnabled } from "../api";
 import { errorText } from "../i18n/errors";
 import { usePageTitle } from "../i18n/usePageTitle";
@@ -14,7 +16,6 @@ export default function Areas() {
   const [catalog, setCatalog] = useState<Catalog>({ services: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
   const [toDelete, setToDelete] = useState<Workflow | null>(null);
   usePageTitle(t("areas.title"));
@@ -47,40 +48,37 @@ export default function Areas() {
   }
 
   async function handleToggle(workflow: Workflow) {
-    setError("");
-    setMessage("");
     setBusy(workflow.id);
     try {
       await setWorkflowEnabled(workflow.id, !workflow.enabled);
+      toast.success(t(workflow.enabled ? "toast.area.disabled" : "toast.area.enabled", { name: workflow.name }));
       await load();
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.area.toggleFailed", { name: workflow.name }), { message: errorText(err, t) });
     }
     setBusy(null);
   }
 
   async function handleRun(workflow: Workflow) {
-    setError("");
-    setMessage("");
     setBusy(workflow.id);
     try {
-      await runWorkflow(workflow.id);
-      setMessage(t("areas.runStarted", { name: workflow.name }));
+      const runId = await runWorkflow(workflow.id);
+      toast.workflow(t("areas.runStarted", { name: workflow.name }), { message: t("toast.run.started") });
+      watchRun(runId, workflow.name);
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.run.startFailed", { name: workflow.name }), { message: errorText(err, t) });
     }
     setBusy(null);
   }
 
   async function handleDelete(workflow: Workflow) {
     setToDelete(null);
-    setError("");
-    setMessage("");
     try {
       await deleteWorkflow(workflow.id);
+      toast.success(t("toast.area.deleted", { name: workflow.name }));
       await load();
     } catch (err) {
-      setError(errorText(err, t));
+      toast.error(t("toast.area.deleteFailed", { name: workflow.name }), { message: errorText(err, t) });
     }
   }
 
@@ -97,9 +95,6 @@ export default function Areas() {
         )}
       </div>
       {loading && <p role="status">{t("common.loading")}</p>}
-      {message && (
-        <p role="status" className="notice"> {message} <Link to="/app/history">{t("areas.seeHistory")}</Link> </p>
-      )}
       {error && (
         <p role="alert" className="alert">{error}</p>
       )}
